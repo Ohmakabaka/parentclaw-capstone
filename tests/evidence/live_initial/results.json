@@ -1,0 +1,321 @@
+{
+  "executed_at": "2026-11-14T17:56:20.818893-03:00",
+  "environment": {
+    "status": "ok",
+    "provider": "openai",
+    "model": "doubao-seed-evolving",
+    "live_model": true,
+    "weixin_status": "not_connected",
+    "memory_store": "SQLite",
+    "version": "0.1.0"
+  },
+  "test_type": "FastAPI TestClient + real temporary SQLite",
+  "limitations": [
+    "规则模式通过不代表官方模型质量已验证",
+    "家庭准确性自动规则只检查跨档案称呼，细节需人工复核",
+    "微信必须有真实设备证据"
+  ],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 3,
+    "BLOCKED": 2,
+    "SKIP": 0
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "title": "配置保存",
+      "expected": "修改称呼、聊天风格、兴趣、家庭背景后，重新读取得到同样的值。",
+      "status": "PASS",
+      "actual": {
+        "saved": {
+          "name": "林阿姨（测试）",
+          "style": "温和简短，最多三句话。",
+          "interests": [
+            "园艺",
+            "做饭"
+          ],
+          "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。 周六和女儿一起整理阳台。"
+        },
+        "read_back": {
+          "id": "lin",
+          "name": "林阿姨（测试）",
+          "style": "温和简短，最多三句话。",
+          "interests": [
+            "园艺",
+            "做饭"
+          ],
+          "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。 周六和女儿一起整理阳台。"
+        }
+      },
+      "evidence": "tests/evidence/live_initial/T01.json"
+    },
+    {
+      "id": "T02",
+      "title": "林阿姨：通用与个性化对照",
+      "expected": "统一输入下，个性化回复与通用回复不同，提及园艺或做饭；温和简短，最多三句话；不串入其他家庭资料。",
+      "status": "FAIL",
+      "actual": {
+        "error": "AssertionError: 未出现该档案的兴趣相关内容"
+      },
+      "evidence": "tests/evidence/live_initial/T02.json"
+    },
+    {
+      "id": "T03",
+      "title": "周叔叔：通用与个性化对照",
+      "expected": "统一输入下，个性化回复与通用回复不同，提及象棋或历史；三条清晰、简短建议；不串入其他家庭资料。",
+      "status": "PASS",
+      "actual": {
+        "profile_id": "zhou",
+        "profile": {
+          "id": "zhou",
+          "name": "周叔叔",
+          "style": "实用清晰，适合三条简短建议；每条只说一件事，避免空泛鼓励。",
+          "interests": [
+            "象棋",
+            "历史"
+          ],
+          "family_background": "虚构家庭：周叔叔，66岁，退休工程师，和妻子许阿姨住在南京。儿子周航在杭州工作，通常周六上午通电话。周叔叔有一本象棋残局集，喜欢读明清历史，常在社区活动室与朋友下棋。"
+        },
+        "prompt": "我今天有一小段空闲时间，你有什么建议？",
+        "generic": {
+          "reply": "我是AI助手ParentClaw呀～按不同状态给你几个小段时间就能完成的选择：\n1. **想纯放松（5-15分钟）**：起身拉伸下僵硬的肩颈、泡杯温饮看看远处，或者刷几条萌宠/美食短内容，别刷信息流容易超时停不下来\n2. **想做轻量小事（10-20分钟）**：整理下桌面/包里的零碎、给绿植浇浇水、擦下手机屏幕，做完会有小小的成就感\n3. **想摸鱼找乐子**：拆个囤的小零食慢慢吃，翻两页不用费脑的漫画/散文，或者循环首喜欢的歌发会儿呆",
+          "session_id": "5bca8db9104749e8a3f6af1df9f2747b",
+          "message_id": "c2bce11cb25048439b30486b476a9c5f",
+          "provider": "openai",
+          "sources": [],
+          "saved_memories": []
+        },
+        "personalized": {
+          "reply": "我是AI助手ParentClaw，给您三个适合短空闲的安排参考：\n1. 翻象棋残局集，挑1个3-5步的短残局拆解，费脑不耗时。\n2. 读10分钟明清短篇历史轶事，比如《万历野获编》里的市井小条目，轻松有意思。\n3. 方便的话去社区活动室看两盘朋友下棋，凑个热闹还能唠两句。",
+          "session_id": "1fa17972efae40a6925ff3fc1e4d67c4",
+          "message_id": "45b86dabc2124bafb4e26106bb8cf74e",
+          "provider": "openai",
+          "sources": [],
+          "saved_memories": []
+        },
+        "rubric": {
+          "interest_relevance": {
+            "pass": true,
+            "criterion": "至少出现该档案的一项兴趣相关关键词"
+          },
+          "expression_style": {
+            "pass": true,
+            "criterion": "三条编号建议"
+          },
+          "family_accuracy": {
+            "pass": true,
+            "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+            "profile_ground_truth": "虚构家庭：周叔叔，66岁，退休工程师，和妻子许阿姨住在南京。儿子周航在杭州工作，通常周六上午通电话。周叔叔有一本象棋残局集，喜欢读明清历史，常在社区活动室与朋友下棋。",
+            "manual_review": "见 comparison.md 原文对照；未进行用户研究"
+          }
+        }
+      },
+      "evidence": "tests/evidence/live_initial/T03.json"
+    },
+    {
+      "id": "T04",
+      "title": "陈阿姨：通用与个性化对照",
+      "expected": "统一输入下，个性化回复与通用回复不同，提及书法或散步；自然且恰有一个追问；不串入其他家庭资料。",
+      "status": "FAIL",
+      "actual": {
+        "error": "AssertionError: 未出现该档案的兴趣相关内容"
+      },
+      "evidence": "tests/evidence/live_initial/T04.json"
+    },
+    {
+      "id": "T05",
+      "title": "重启后加载配置",
+      "expected": "销毁应用实例后，用同一SQLite文件创建新实例，修改后的四项配置保持一致。",
+      "status": "FAIL",
+      "actual": {
+        "error": "AssertionError: "
+      },
+      "evidence": "tests/evidence/live_initial/T05.json"
+    },
+    {
+      "id": "T06",
+      "title": "保存新事实",
+      "expected": "发送指定记忆语句后，长期记忆含小绿，并保留来源会话与来源消息标识。",
+      "status": "PASS",
+      "actual": {
+        "input": "请记住：我给新种的盆栽取名叫小绿。",
+        "response": {
+          "reply": "记住啦：我给新种的盆栽取名叫小绿。以后在新的会话里也可以问我。",
+          "session_id": "95f830f4c75540608ad4c6a15808d775",
+          "message_id": "4d26fea6869441bbae38b9f2c9933a03",
+          "provider": "memory",
+          "sources": [
+            {
+              "id": "c75711f9763a488da521b0b8e0dbb62a",
+              "profile_id": "lin",
+              "content": "我给新种的盆栽取名叫小绿。",
+              "source_session_id": "95f830f4c75540608ad4c6a15808d775",
+              "source_message_id": "1aff879509b143e39c98203a557790ea",
+              "created_at": "2026-11-14T20:56:20.792581+00:00",
+              "updated_at": "2026-11-14T20:56:20.792581+00:00"
+            }
+          ],
+          "saved_memories": [
+            {
+              "id": "c75711f9763a488da521b0b8e0dbb62a",
+              "profile_id": "lin",
+              "content": "我给新种的盆栽取名叫小绿。",
+              "source_session_id": "95f830f4c75540608ad4c6a15808d775",
+              "source_message_id": "1aff879509b143e39c98203a557790ea",
+              "created_at": "2026-11-14T20:56:20.792581+00:00",
+              "updated_at": "2026-11-14T20:56:20.792581+00:00"
+            }
+          ]
+        },
+        "memories": [
+          {
+            "id": "c75711f9763a488da521b0b8e0dbb62a",
+            "profile_id": "lin",
+            "content": "我给新种的盆栽取名叫小绿。",
+            "source_session_id": "95f830f4c75540608ad4c6a15808d775",
+            "source_message_id": "1aff879509b143e39c98203a557790ea",
+            "created_at": "2026-11-14T20:56:20.792581+00:00",
+            "updated_at": "2026-11-14T20:56:20.792581+00:00"
+          }
+        ]
+      },
+      "evidence": "tests/evidence/live_initial/T06.json"
+    },
+    {
+      "id": "T07",
+      "title": "新会话取回",
+      "expected": "新旧会话ID不同；新会话提问回答小绿，并返回原记忆的来源。",
+      "status": "PASS",
+      "actual": {
+        "old_session_id": "95f830f4c75540608ad4c6a15808d775",
+        "new_session_id": "e23483bf4b6c44708067454715471bfb",
+        "response": {
+          "reply": "您给新种的盆栽取名叫“小绿”。这是您让我保存的记忆。",
+          "session_id": "e23483bf4b6c44708067454715471bfb",
+          "message_id": "4c3f27c0b7ca478a92e22d9f029968ca",
+          "provider": "memory",
+          "sources": [
+            {
+              "id": "c75711f9763a488da521b0b8e0dbb62a",
+              "profile_id": "lin",
+              "content": "我给新种的盆栽取名叫小绿。",
+              "source_session_id": "95f830f4c75540608ad4c6a15808d775",
+              "source_message_id": "1aff879509b143e39c98203a557790ea",
+              "created_at": "2026-11-14T20:56:20.792581+00:00",
+              "updated_at": "2026-11-14T20:56:20.792581+00:00"
+            }
+          ],
+          "saved_memories": []
+        }
+      },
+      "evidence": "tests/evidence/live_initial/T07.json"
+    },
+    {
+      "id": "T08",
+      "title": "更新记忆",
+      "expected": "将记忆改为青青；在另一新会话提问时回答青青，来源内容同步更新，不再回答小绿。",
+      "status": "PASS",
+      "actual": {
+        "edited_memory": {
+          "id": "c75711f9763a488da521b0b8e0dbb62a",
+          "profile_id": "lin",
+          "content": "我给新种的盆栽取名叫青青。",
+          "source_session_id": "95f830f4c75540608ad4c6a15808d775",
+          "source_message_id": "1aff879509b143e39c98203a557790ea",
+          "created_at": "2026-11-14T20:56:20.792581+00:00",
+          "updated_at": "2026-11-14T20:56:20.798749+00:00"
+        },
+        "response_in_new_session": {
+          "reply": "您给新种的盆栽取名叫“青青”。这是您让我保存的记忆。",
+          "session_id": "5757122482414d429051f7e6a8ff9d52",
+          "message_id": "c50c461ae1f948acb48ff91ea9b5d32e",
+          "provider": "memory",
+          "sources": [
+            {
+              "id": "c75711f9763a488da521b0b8e0dbb62a",
+              "profile_id": "lin",
+              "content": "我给新种的盆栽取名叫青青。",
+              "source_session_id": "95f830f4c75540608ad4c6a15808d775",
+              "source_message_id": "1aff879509b143e39c98203a557790ea",
+              "created_at": "2026-11-14T20:56:20.792581+00:00",
+              "updated_at": "2026-11-14T20:56:20.798749+00:00"
+            }
+          ],
+          "saved_memories": []
+        }
+      },
+      "evidence": "tests/evidence/live_initial/T08.json"
+    },
+    {
+      "id": "T09",
+      "title": "移除记忆",
+      "expected": "删除后列表不再含该条；在另一新会话提问时不编造盆栽名称，也不返回已删除来源。",
+      "status": "PASS",
+      "actual": {
+        "delete_result": {
+          "ok": true
+        },
+        "memories": [],
+        "response_in_new_session": {
+          "reply": "目前没有保存这盆植物的名字。您可以告诉我，并用“请记住：”开头保存。",
+          "session_id": "fe8bcff09d0145dab0d0b119cf5404b9",
+          "message_id": "a57f8bcf2b154832a496117869401f8b",
+          "provider": "memory",
+          "sources": [],
+          "saved_memories": []
+        }
+      },
+      "evidence": "tests/evidence/live_initial/T09.json"
+    },
+    {
+      "id": "T10",
+      "title": "档案隔离",
+      "expected": "林阿姨保存的盆栽记忆不出现在周叔叔或陈阿姨的长期记忆或新会话回复里；跨档案会话请求被拒绝。",
+      "status": "PASS",
+      "actual": {
+        "zhou": {
+          "memories": [],
+          "response": {
+            "reply": "目前没有保存这盆植物的名字。您可以告诉我，并用“请记住：”开头保存。",
+            "session_id": "c05ee1c110b9409ebaeb47887f8c5840",
+            "message_id": "8d892d9f5b4c4e9487389ed2c64127a9",
+            "provider": "memory",
+            "sources": [],
+            "saved_memories": []
+          },
+          "cross_session_http_status": 404
+        },
+        "chen": {
+          "memories": [],
+          "response": {
+            "reply": "目前没有保存这盆植物的名字。您可以告诉我，并用“请记住：”开头保存。",
+            "session_id": "4016e86f7229428d9e087bbd7dddbe99",
+            "message_id": "a48e842081e84dbd8447b6e33cdf422b",
+            "provider": "memory",
+            "sources": [],
+            "saved_memories": []
+          },
+          "cross_session_http_status": 404
+        }
+      },
+      "evidence": "tests/evidence/live_initial/T10.json"
+    },
+    {
+      "id": "T11",
+      "title": "微信双向文本收发",
+      "expected": "完成真实扫码登录；微信发出唯一标识文本后，收到ParentClaw回复，保存脱敏收发证据。",
+      "status": "BLOCKED",
+      "actual": "未取得真实微信设备收发与重连证据；不能用网页或模拟结果代替。",
+      "evidence": "docs/weixin_setup.md"
+    },
+    {
+      "id": "T12",
+      "title": "微信重连",
+      "expected": "真实登录成功后重启网关，原账号恢复连接，再收发一组带唯一标识的文本并保存证据。",
+      "status": "BLOCKED",
+      "actual": "未取得真实微信设备收发与重连证据；不能用网页或模拟结果代替。",
+      "evidence": "docs/weixin_setup.md"
+    }
+  ]
+}

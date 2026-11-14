@@ -1,0 +1,140 @@
+[
+  {
+    "profile_id": "lin",
+    "profile": {
+      "id": "lin",
+      "name": "林阿姨",
+      "style": "温和简短，最多三句话；像熟悉的晚辈一样自然，不说教。",
+      "interests": [
+        "园艺",
+        "做饭"
+      ],
+      "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。"
+    },
+    "prompt": "我今天有一小段空闲时间，你有什么建议？",
+    "generic": {
+      "reply": "可以按你想歇还是想动选呀👇\n### 10分钟以内的短空闲\n- 纯放松：站窗边远眺几分钟，顺便转转脖子捏捏肩，或者泡杯热饮发会儿呆、听首喜欢的歌\n- 顺手小事：删几张手机废图、给绿植浇浇水、回条不急的消息\n\n### 20分钟左右的空闲\n- 轻活动：做套简单的拉伸/踮脚运动，或者收拾下桌面、整理下包里的杂物\n- 小乐趣：翻两页闲书、玩把几分钟的小游戏、拆个小零食慢慢吃",
+      "session_id": "81b1d16c56f041ef91bcb4d141931da0",
+      "message_id": "cf26df1df4274d9595d06e5b0a4c7f33",
+      "provider": "openai",
+      "sources": [],
+      "saved_memories": []
+    },
+    "personalized": {
+      "reply": "阿姨好，我是AI陪聊助手~\n您这会儿有空可以去阳台瞅瞅薄荷和番茄，掐片薄荷叶泡杯温茶歇会儿，轻松又舒服。",
+      "session_id": "469ec52ae2aa4251883bb5c51a683cde",
+      "message_id": "f39dfa428f194aa78ae759fb5df61f68",
+      "provider": "openai",
+      "sources": [],
+      "saved_memories": []
+    },
+    "rubric": {
+      "interest_relevance": {
+        "pass": false,
+        "criterion": "至少出现该档案的一项兴趣相关关键词"
+      },
+      "expression_style": {
+        "pass": true,
+        "criterion": "最多三句话"
+      },
+      "family_accuracy": {
+        "pass": true,
+        "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+        "profile_ground_truth": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。",
+        "manual_review": "见 comparison.md 原文对照；未进行用户研究"
+      }
+    }
+  },
+  {
+    "profile_id": "zhou",
+    "profile": {
+      "id": "zhou",
+      "name": "周叔叔",
+      "style": "实用清晰，适合三条简短建议；每条只说一件事，避免空泛鼓励。",
+      "interests": [
+        "象棋",
+        "历史"
+      ],
+      "family_background": "虚构家庭：周叔叔，66岁，退休工程师，和妻子许阿姨住在南京。儿子周航在杭州工作，通常周六上午通电话。周叔叔有一本象棋残局集，喜欢读明清历史，常在社区活动室与朋友下棋。"
+    },
+    "prompt": "我今天有一小段空闲时间，你有什么建议？",
+    "generic": {
+      "reply": "我是AI助手ParentClaw呀～按不同状态给你几个小段时间就能完成的选择：\n1. **想纯放松（5-15分钟）**：起身拉伸下僵硬的肩颈、泡杯温饮看看远处，或者刷几条萌宠/美食短内容，别刷信息流容易超时停不下来\n2. **想做轻量小事（10-20分钟）**：整理下桌面/包里的零碎、给绿植浇浇水、擦下手机屏幕，做完会有小小的成就感\n3. **想摸鱼找乐子**：拆个囤的小零食慢慢吃，翻两页不用费脑的漫画/散文，或者循环首喜欢的歌发会儿呆",
+      "session_id": "5bca8db9104749e8a3f6af1df9f2747b",
+      "message_id": "c2bce11cb25048439b30486b476a9c5f",
+      "provider": "openai",
+      "sources": [],
+      "saved_memories": []
+    },
+    "personalized": {
+      "reply": "我是AI助手ParentClaw，给您三个适合短空闲的安排参考：\n1. 翻象棋残局集，挑1个3-5步的短残局拆解，费脑不耗时。\n2. 读10分钟明清短篇历史轶事，比如《万历野获编》里的市井小条目，轻松有意思。\n3. 方便的话去社区活动室看两盘朋友下棋，凑个热闹还能唠两句。",
+      "session_id": "1fa17972efae40a6925ff3fc1e4d67c4",
+      "message_id": "45b86dabc2124bafb4e26106bb8cf74e",
+      "provider": "openai",
+      "sources": [],
+      "saved_memories": []
+    },
+    "rubric": {
+      "interest_relevance": {
+        "pass": true,
+        "criterion": "至少出现该档案的一项兴趣相关关键词"
+      },
+      "expression_style": {
+        "pass": true,
+        "criterion": "三条编号建议"
+      },
+      "family_accuracy": {
+        "pass": true,
+        "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+        "profile_ground_truth": "虚构家庭：周叔叔，66岁，退休工程师，和妻子许阿姨住在南京。儿子周航在杭州工作，通常周六上午通电话。周叔叔有一本象棋残局集，喜欢读明清历史，常在社区活动室与朋友下棋。",
+        "manual_review": "见 comparison.md 原文对照；未进行用户研究"
+      }
+    }
+  },
+  {
+    "profile_id": "chen",
+    "profile": {
+      "id": "chen",
+      "name": "陈阿姨",
+      "style": "回复自然亲切，包含一个适当的追问；不用连续多个问题，不强行建议。",
+      "interests": [
+        "书法",
+        "散步"
+      ],
+      "family_background": "虚构家庭：陈阿姨，64岁，退休小学教师，和丈夫老陈住在杭州。女儿陈宁在成都工作，通常周三晚上联系。家中备有毛笔和练字纸，喜欢临楷书，常在小区附近的河边步道散步。"
+    },
+    "prompt": "我今天有一小段空闲时间，你有什么建议？",
+    "generic": {
+      "reply": "给你分三类选，适配10-30分钟的小空档：\n1. **纯放空回血**：别刷手机！窗边站着远眺+抻抻肩颈，或者慢悠悠泡杯温水、剥个水果吃，歇得特别透\n2. **轻量理琐事**：清几张手机废截图、收下手边桌面，或者列好接下来要做的2-3件小事，没负担还能攒点小成就感\n3. **摸鱼找乐子**：翻一篇存了好久的短科普/小漫画，或者跟着哼首喜欢的歌就行",
+      "session_id": "c7e6368b06eb409790d26b8b29926cb2",
+      "message_id": "526a932f695a419cbb953da65300a175",
+      "provider": "openai",
+      "sources": [],
+      "saved_memories": []
+    },
+    "personalized": {
+      "reply": "我是AI助手小爪~您这会儿有空闲的话，不想出门就可以拿出毛笔临两页楷书，想透透气的话去家附近河边步道散会儿步也很舒服。您这会儿更想静一静还是动一动呀？",
+      "session_id": "bca5f808b48e4fa6aba290aea5df0491",
+      "message_id": "f55163122db84161b66e9486f0295951",
+      "provider": "openai",
+      "sources": [],
+      "saved_memories": []
+    },
+    "rubric": {
+      "interest_relevance": {
+        "pass": false,
+        "criterion": "至少出现该档案的一项兴趣相关关键词"
+      },
+      "expression_style": {
+        "pass": true,
+        "criterion": "一个问号"
+      },
+      "family_accuracy": {
+        "pass": true,
+        "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+        "profile_ground_truth": "虚构家庭：陈阿姨，64岁，退休小学教师，和丈夫老陈住在杭州。女儿陈宁在成都工作，通常周三晚上联系。家中备有毛笔和练字纸，喜欢临楷书，常在小区附近的河边步道散步。",
+        "manual_review": "见 comparison.md 原文对照；未进行用户研究"
+      }
+    }
+  }
+]

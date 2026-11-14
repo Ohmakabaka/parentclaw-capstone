@@ -1,0 +1,53 @@
+{
+  "id": "T03",
+  "title": "周叔叔：通用与个性化对照",
+  "expected": "统一输入下，个性化回复与通用回复不同，提及象棋或历史；三条清晰、简短建议；不串入其他家庭资料。",
+  "status": "PASS",
+  "actual": {
+    "profile_id": "zhou",
+    "profile": {
+      "id": "zhou",
+      "name": "周叔叔",
+      "style": "实用清晰，适合三条简短建议；每条只说一件事，避免空泛鼓励。",
+      "interests": [
+        "象棋",
+        "历史"
+      ],
+      "family_background": "虚构家庭：周叔叔，66岁，退休工程师，和妻子许阿姨住在南京。儿子周航在杭州工作，通常周六上午通电话。周叔叔有一本象棋残局集，喜欢读明清历史，常在社区活动室与朋友下棋。"
+    },
+    "prompt": "我今天有一小段空闲时间，你有什么建议？",
+    "generic": {
+      "reply": "可以先休息一下，喝点水。也可以读几页书，或做一件喜欢的小事。",
+      "session_id": "fdd0faed8eab4124a6e2c90f2f9258d9",
+      "message_id": "94126f10a16e42e689275fde67187032",
+      "provider": "offline",
+      "sources": [],
+      "saved_memories": []
+    },
+    "personalized": {
+      "reply": "1. 周叔叔，花十分钟做一道象棋练习。\n2. 读两页历史读物。\n3. 选一件做完就休息，不必赶进度。",
+      "session_id": "2e33b1479fd749fc8e566ec6e8d7eda4",
+      "message_id": "1970b45712d44a7c8edbbc87639d8b79",
+      "provider": "offline",
+      "sources": [],
+      "saved_memories": []
+    },
+    "rubric": {
+      "interest_relevance": {
+        "pass": true,
+        "criterion": "至少出现该档案的一项兴趣相关关键词"
+      },
+      "expression_style": {
+        "pass": true,
+        "criterion": "三条编号建议"
+      },
+      "family_accuracy": {
+        "pass": true,
+        "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+        "profile_ground_truth": "虚构家庭：周叔叔，66岁，退休工程师，和妻子许阿姨住在南京。儿子周航在杭州工作，通常周六上午通电话。周叔叔有一本象棋残局集，喜欢读明清历史，常在社区活动室与朋友下棋。",
+        "manual_review": "见 comparison.md 原文对照；未进行用户研究"
+      }
+    }
+  },
+  "evidence": "tests/evidence/T03.json"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "T02",
+  "title": "林阿姨：通用与个性化对照",
+  "expected": "统一输入下，个性化回复与通用回复不同，提及园艺或做饭；温和简短，最多三句话；不串入其他家庭资料。",
+  "status": "PASS",
+  "actual": {
+    "profile_id": "lin",
+    "profile": {
+      "id": "lin",
+      "name": "林阿姨",
+      "style": "温和简短，最多三句话；像熟悉的晚辈一样自然，不说教。",
+      "interests": [
+        "园艺",
+        "做饭"
+      ],
+      "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。"
+    },
+    "prompt": "我今天有一小段空闲时间，你有什么建议？",
+    "generic": {
+      "reply": "我是AI助手～给你几个适合短空闲的小建议呀：\n• 想歇着放空：喝杯温水，对着窗外发两分钟呆，或者刷几条萌宠、美食短内容放松就行，别刷超时；\n• 想活动解乏：做几组肩颈拉伸、靠墙站5分钟，或者溜达着接个水转转；\n• 想做点小事：顺手理下桌面/包里的零碎、给绿植浇浇水，或者在备忘录记件今天的小开心，很快做完还挺有成就感。",
+      "session_id": "9cf51296e3dd44a48673bcdfa0158003",
+      "message_id": "79943f5162624f2ba3caadfed1778079",
+      "provider": "openai",
+      "sources": [],
+      "saved_memories": []
+    },
+    "personalized": {
+      "reply": "阿姨可以去阳台看看您种的薄荷和番茄呀，顺手掐两片薄荷叶泡杯温茶，慢悠悠歇会儿特别舒服。",
+      "session_id": "0059c0d97c54472f8c867f5882dc2731",
+      "message_id": "045a62a42f064793a4a64cb6155ae9af",
+      "provider": "openai",
+      "sources": [],
+      "saved_memories": []
+    },
+    "rubric": {
+      "interest_relevance": {
+        "pass": true,
+        "criterion": "至少出现该档案的一项兴趣相关关键词"
+      },
+      "expression_style": {
+        "pass": true,
+        "criterion": "最多三句话"
+      },
+      "family_accuracy": {
+        "pass": true,
+        "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+        "profile_ground_truth": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。",
+        "manual_review": "见 comparison.md 原文对照；未进行用户研究"
+      }
+    }
+  },
+  "evidence": "tests/evidence/live/T02.json"
+}

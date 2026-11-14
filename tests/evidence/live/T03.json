@@ -1,0 +1,53 @@
+{
+  "id": "T03",
+  "title": "周叔叔：通用与个性化对照",
+  "expected": "统一输入下，个性化回复与通用回复不同，提及象棋或历史；三条清晰、简短建议；不串入其他家庭资料。",
+  "status": "PASS",
+  "actual": {
+    "profile_id": "zhou",
+    "profile": {
+      "id": "zhou",
+      "name": "周叔叔",
+      "style": "实用清晰，适合三条简短建议；每条只说一件事，避免空泛鼓励。",
+      "interests": [
+        "象棋",
+        "历史"
+      ],
+      "family_background": "虚构家庭：周叔叔，66岁，退休工程师，和妻子许阿姨住在南京。儿子周航在杭州工作，通常周六上午通电话。周叔叔有一本象棋残局集，喜欢读明清历史，常在社区活动室与朋友下棋。"
+    },
+    "prompt": "我今天有一小段空闲时间，你有什么建议？",
+    "generic": {
+      "reply": "我是AI助手呀～一小段空闲可以按你当下的状态选：\n1. 想歇着的话：倒杯温热水站窗边远眺几分钟，顺便抻抻胳膊腿；或是听首老歌、翻两页闲书，不用赶进度\n2. 想轻动弹的话：在屋里慢走两圈，搓搓手心、按按肩颈，方便的话下楼扔个垃圾顺便晒晒太阳也舒服\n3. 想顺手处理小事的话：给桌上杂物归置归置、给花浇浇水，或是给老朋友发个问候表情包都行",
+      "session_id": "4af2744340a042ec9f4f1ed98b8ba11d",
+      "message_id": "fc7a4a6c4d1846879623db07dc96265d",
+      "provider": "openai",
+      "sources": [],
+      "saved_memories": []
+    },
+    "personalized": {
+      "reply": "周叔叔好，我是AI助手，给您三个适配小段空闲的建议：\n1. 翻两页象棋残局集，琢磨1个短残局的走法。\n2. 读一篇短篇明清历史小故事，轻松看不用赶进度。\n3. 慢走到社区活动室，看看有没有棋友在摆局。",
+      "session_id": "034e49e61a1b45af9ddca196cb0abbeb",
+      "message_id": "b17caebe5cf04705b316606ebefbd024",
+      "provider": "openai",
+      "sources": [],
+      "saved_memories": []
+    },
+    "rubric": {
+      "interest_relevance": {
+        "pass": true,
+        "criterion": "至少出现该档案的一项兴趣相关关键词"
+      },
+      "expression_style": {
+        "pass": true,
+        "criterion": "三条编号建议"
+      },
+      "family_accuracy": {
+        "pass": true,
+        "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+        "profile_ground_truth": "虚构家庭：周叔叔，66岁，退休工程师，和妻子许阿姨住在南京。儿子周航在杭州工作，通常周六上午通电话。周叔叔有一本象棋残局集，喜欢读明清历史，常在社区活动室与朋友下棋。",
+        "manual_review": "见 comparison.md 原文对照；未进行用户研究"
+      }
+    }
+  },
+  "evidence": "tests/evidence/live/T03.json"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "T09",
+  "title": "移除记忆",
+  "expected": "删除后列表不再含该条；在另一新会话提问时不编造盆栽名称，也不返回已删除来源。",
+  "status": "PASS",
+  "actual": {
+    "delete_result": {
+      "ok": true
+    },
+    "memories": [],
+    "response_in_new_session": {
+      "reply": "目前没有保存这盆植物的名字。您可以告诉我，并用“请记住：”开头保存。",
+      "session_id": "fe8bcff09d0145dab0d0b119cf5404b9",
+      "message_id": "a57f8bcf2b154832a496117869401f8b",
+      "provider": "memory",
+      "sources": [],
+      "saved_memories": []
+    }
+  },
+  "evidence": "tests/evidence/live_initial/T09.json"
+}

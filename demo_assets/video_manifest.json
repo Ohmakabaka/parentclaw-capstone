@@ -1,0 +1,33 @@
+{
+  "recorded_date": "2026-11-14",
+  "source": "Actual local browser screenshots sampled approximately 2 fps during UI interaction; encoded 24fps without invented frames. Silent edited segments; model waiting interval shortened between segments.",
+  "duration_seconds": 58.76,
+  "chapters": [
+    {
+      "name": "profile-and-personalization",
+      "starts_at_seconds": 0,
+      "frames": 26
+    },
+    {
+      "name": "personalized-result",
+      "starts_at_seconds": 14.51,
+      "frames": 6
+    },
+    {
+      "name": "save-and-recall",
+      "starts_at_seconds": 17.87,
+      "frames": 33
+    },
+    {
+      "name": "update-and-remove",
+      "starts_at_seconds": 35.61,
+      "frames": 14
+    },
+    {
+      "name": "updated-recall-and-remove",
+      "starts_at_seconds": 43.2,
+      "frames": 29
+    }
+  ],
+  "output": "core_flow.mp4"
+}

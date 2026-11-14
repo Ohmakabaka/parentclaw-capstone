@@ -1,0 +1,36 @@
+{
+  "id": "T08",
+  "title": "更新记忆",
+  "expected": "将记忆改为青青；在另一新会话提问时回答青青，来源内容同步更新，不再回答小绿。",
+  "status": "PASS",
+  "actual": {
+    "edited_memory": {
+      "id": "c75711f9763a488da521b0b8e0dbb62a",
+      "profile_id": "lin",
+      "content": "我给新种的盆栽取名叫青青。",
+      "source_session_id": "95f830f4c75540608ad4c6a15808d775",
+      "source_message_id": "1aff879509b143e39c98203a557790ea",
+      "created_at": "2026-11-14T20:56:20.792581+00:00",
+      "updated_at": "2026-11-14T20:56:20.798749+00:00"
+    },
+    "response_in_new_session": {
+      "reply": "您给新种的盆栽取名叫“青青”。这是您让我保存的记忆。",
+      "session_id": "5757122482414d429051f7e6a8ff9d52",
+      "message_id": "c50c461ae1f948acb48ff91ea9b5d32e",
+      "provider": "memory",
+      "sources": [
+        {
+          "id": "c75711f9763a488da521b0b8e0dbb62a",
+          "profile_id": "lin",
+          "content": "我给新种的盆栽取名叫青青。",
+          "source_session_id": "95f830f4c75540608ad4c6a15808d775",
+          "source_message_id": "1aff879509b143e39c98203a557790ea",
+          "created_at": "2026-11-14T20:56:20.792581+00:00",
+          "updated_at": "2026-11-14T20:56:20.798749+00:00"
+        }
+      ],
+      "saved_memories": []
+    }
+  },
+  "evidence": "tests/evidence/live_initial/T08.json"
+}

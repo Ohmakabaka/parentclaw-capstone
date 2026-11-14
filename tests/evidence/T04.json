@@ -1,0 +1,53 @@
+{
+  "id": "T04",
+  "title": "陈阿姨：通用与个性化对照",
+  "expected": "统一输入下，个性化回复与通用回复不同，提及书法或散步；自然且恰有一个追问；不串入其他家庭资料。",
+  "status": "PASS",
+  "actual": {
+    "profile_id": "chen",
+    "profile": {
+      "id": "chen",
+      "name": "陈阿姨",
+      "style": "回复自然亲切，包含一个适当的追问；不用连续多个问题，不强行建议。",
+      "interests": [
+        "书法",
+        "散步"
+      ],
+      "family_background": "虚构家庭：陈阿姨，64岁，退休小学教师，和丈夫老陈住在杭州。女儿陈宁在成都工作，通常周三晚上联系。家中备有毛笔和练字纸，喜欢临楷书，常在小区附近的河边步道散步。"
+    },
+    "prompt": "我今天有一小段空闲时间，你有什么建议？",
+    "generic": {
+      "reply": "可以先休息一下，喝点水。也可以读几页书，或做一件喜欢的小事。",
+      "session_id": "fb496970917546238d8ee477c20ebbc2",
+      "message_id": "0429c14048fc435b8de850dd5eddb915",
+      "provider": "offline",
+      "sources": [],
+      "saved_memories": []
+    },
+    "personalized": {
+      "reply": "陈阿姨，可以留一会儿给书法，或者轻松散步。您今天更想选哪一个？",
+      "session_id": "27446d583ebe428da10216e3bfcd6b7d",
+      "message_id": "37bde75b604249908f0396813a3aed97",
+      "provider": "offline",
+      "sources": [],
+      "saved_memories": []
+    },
+    "rubric": {
+      "interest_relevance": {
+        "pass": true,
+        "criterion": "至少出现该档案的一项兴趣相关关键词"
+      },
+      "expression_style": {
+        "pass": true,
+        "criterion": "一个问号"
+      },
+      "family_accuracy": {
+        "pass": true,
+        "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+        "profile_ground_truth": "虚构家庭：陈阿姨，64岁，退休小学教师，和丈夫老陈住在杭州。女儿陈宁在成都工作，通常周三晚上联系。家中备有毛笔和练字纸，喜欢临楷书，常在小区附近的河边步道散步。",
+        "manual_review": "见 comparison.md 原文对照；未进行用户研究"
+      }
+    }
+  },
+  "evidence": "tests/evidence/T04.json"
+}

@@ -1,0 +1,12 @@
+{
+  "T11": {
+    "status": "DEFERRED_USER",
+    "actual": "用户要求暂时不接微信；二维码已生成但未登录，未进行微信双向收发。",
+    "evidence": "tests/evidence/weixin_status.json"
+  },
+  "T12": {
+    "status": "DEFERRED_USER",
+    "actual": "用户要求暂时不接微信；无已登录账号，未执行微信重启重连。",
+    "evidence": "tests/evidence/weixin_status.json"
+  }
+}

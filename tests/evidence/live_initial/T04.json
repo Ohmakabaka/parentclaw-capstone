@@ -1,0 +1,10 @@
+{
+  "id": "T04",
+  "title": "陈阿姨：通用与个性化对照",
+  "expected": "统一输入下，个性化回复与通用回复不同，提及书法或散步；自然且恰有一个追问；不串入其他家庭资料。",
+  "status": "FAIL",
+  "actual": {
+    "error": "AssertionError: 未出现该档案的兴趣相关内容"
+  },
+  "evidence": "tests/evidence/live_initial/T04.json"
+}

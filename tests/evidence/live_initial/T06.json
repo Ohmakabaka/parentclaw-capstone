@@ -1,0 +1,49 @@
+{
+  "id": "T06",
+  "title": "保存新事实",
+  "expected": "发送指定记忆语句后，长期记忆含小绿，并保留来源会话与来源消息标识。",
+  "status": "PASS",
+  "actual": {
+    "input": "请记住：我给新种的盆栽取名叫小绿。",
+    "response": {
+      "reply": "记住啦：我给新种的盆栽取名叫小绿。以后在新的会话里也可以问我。",
+      "session_id": "95f830f4c75540608ad4c6a15808d775",
+      "message_id": "4d26fea6869441bbae38b9f2c9933a03",
+      "provider": "memory",
+      "sources": [
+        {
+          "id": "c75711f9763a488da521b0b8e0dbb62a",
+          "profile_id": "lin",
+          "content": "我给新种的盆栽取名叫小绿。",
+          "source_session_id": "95f830f4c75540608ad4c6a15808d775",
+          "source_message_id": "1aff879509b143e39c98203a557790ea",
+          "created_at": "2026-11-14T20:56:20.792581+00:00",
+          "updated_at": "2026-11-14T20:56:20.792581+00:00"
+        }
+      ],
+      "saved_memories": [
+        {
+          "id": "c75711f9763a488da521b0b8e0dbb62a",
+          "profile_id": "lin",
+          "content": "我给新种的盆栽取名叫小绿。",
+          "source_session_id": "95f830f4c75540608ad4c6a15808d775",
+          "source_message_id": "1aff879509b143e39c98203a557790ea",
+          "created_at": "2026-11-14T20:56:20.792581+00:00",
+          "updated_at": "2026-11-14T20:56:20.792581+00:00"
+        }
+      ]
+    },
+    "memories": [
+      {
+        "id": "c75711f9763a488da521b0b8e0dbb62a",
+        "profile_id": "lin",
+        "content": "我给新种的盆栽取名叫小绿。",
+        "source_session_id": "95f830f4c75540608ad4c6a15808d775",
+        "source_message_id": "1aff879509b143e39c98203a557790ea",
+        "created_at": "2026-11-14T20:56:20.792581+00:00",
+        "updated_at": "2026-11-14T20:56:20.792581+00:00"
+      }
+    ]
+  },
+  "evidence": "tests/evidence/live_initial/T06.json"
+}

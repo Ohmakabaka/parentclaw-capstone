@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-11-14T20:57:35.161419+00:00",
+  "route": "OpenClaw Gateway -> ParentClaw /v1 -> configured official model",
+  "versions": {
+    "node": "26.13.1",
+    "openclaw": "2026.11.3",
+    "weixin_plugin": "2.4.10"
+  },
+  "weixin_delivery": false,
+  "note": "Gateway HTTP requests only. This does not verify Weixin delivery. Gateway users differ for final recall; ParentClaw bridge may use a single demo-account session when upstream omits user.",
+  "results": [
+    {
+      "gateway_user": "bridge-check-a",
+      "input": "我今天有一小段空闲时间，你有什么建议？",
+      "response": {
+        "id": "chatcmpl_357a5f96-226c-41ea-b6ff-9b01635a92e8",
+        "object": "chat.completion",
+        "created": 1794689840,
+        "model": "openclaw:main",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "您可以去阳台给薄荷、番茄浇浇水，顺手掐点薄荷叶泡杯温茶歇一歇。\n要是想动动心思，也可以琢磨个简单的清淡小菜谱，留着晚上试试呀。"
+            },
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      "status": "PASS_TRANSPORT"
+    },
+    {
+      "gateway_user": "bridge-check-a",
+      "input": "请记住：我给新种的盆栽取名叫小绿。",
+      "response": {
+        "id": "chatcmpl_fd88f4db-0d02-4e23-be77-2abb6104cfe3",
+        "object": "chat.completion",
+        "created": 1794689854,
+        "model": "openclaw:main",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "记住啦：我给新种的盆栽取名叫小绿。以后在新的会话里也可以问我。"
+            },
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      "status": "PASS_TRANSPORT"
+    },
+    {
+      "gateway_user": "bridge-check-b",
+      "input": "我给新种的盆栽取了什么名字？",
+      "response": {
+        "id": "chatcmpl_a24ffe4a-cd37-43cf-aabb-5d5de7d3d6b2",
+        "object": "chat.completion",
+        "created": 1794689855,
+        "model": "openclaw:main",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "您给新种的盆栽取名叫“小绿”。这是您让我保存的记忆。"
+            },
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      "status": "PASS_TRANSPORT"
+    }
+  ]
+}

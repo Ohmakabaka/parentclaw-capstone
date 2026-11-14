@@ -1,0 +1,53 @@
+{
+  "id": "T02",
+  "title": "林阿姨：通用与个性化对照",
+  "expected": "统一输入下，个性化回复与通用回复不同，提及园艺或做饭；温和简短，最多三句话；不串入其他家庭资料。",
+  "status": "PASS",
+  "actual": {
+    "profile_id": "lin",
+    "profile": {
+      "id": "lin",
+      "name": "林阿姨",
+      "style": "温和简短，最多三句话；像熟悉的晚辈一样自然，不说教。",
+      "interests": [
+        "园艺",
+        "做饭"
+      ],
+      "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。"
+    },
+    "prompt": "我今天有一小段空闲时间，你有什么建议？",
+    "generic": {
+      "reply": "可以先休息一下，喝点水。也可以读几页书，或做一件喜欢的小事。",
+      "session_id": "e46dc6a95c834c8bab8ba503b943cd6c",
+      "message_id": "4d2ac0e4fad5440b95ac64c31c680554",
+      "provider": "offline",
+      "sources": [],
+      "saved_memories": []
+    },
+    "personalized": {
+      "reply": "林阿姨，可以花十分钟照看一下阳台的花草，再想一道喜欢的家常菜。留点时间给园艺，慢慢来就好。",
+      "session_id": "845990c96e9842d9bd0f5839f7472d6e",
+      "message_id": "b8b16597115f47a08f32d38258152085",
+      "provider": "offline",
+      "sources": [],
+      "saved_memories": []
+    },
+    "rubric": {
+      "interest_relevance": {
+        "pass": true,
+        "criterion": "至少出现该档案的一项兴趣相关关键词"
+      },
+      "expression_style": {
+        "pass": true,
+        "criterion": "最多三句话"
+      },
+      "family_accuracy": {
+        "pass": true,
+        "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+        "profile_ground_truth": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。",
+        "manual_review": "见 comparison.md 原文对照；未进行用户研究"
+      }
+    }
+  },
+  "evidence": "tests/evidence/T02.json"
+}

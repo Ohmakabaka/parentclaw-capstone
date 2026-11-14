@@ -1,0 +1,92 @@
+{
+  "checked_date": "2026-11-14",
+  "status": "DEFERRED_USER",
+  "reason": "用户明确要求：暂时不接微信，继续网页部分。扫码进程与本任务 Gateway 均已停止。",
+  "versions": {
+    "system_node": "22.11.0",
+    "isolated_node": "26.13.1",
+    "openclaw": "2026.11.3",
+    "openclaw_commit": "847611d",
+    "weixin_plugin": "2.4.10"
+  },
+  "compatibility": {
+    "openclaw_node_engines": ">=24.16.0 <25 || >=26.1.0",
+    "plugin_node_engines": ">=22.13.0",
+    "plugin_openclaw_peer": ">=2026.5.12"
+  },
+  "node_archive_sha256": "aec2514ea1ceb2ba52455e9ec65986f6749a06dd759e5db2a72e6889668c9735",
+  "bounded_debug": {
+    "budget_minutes": 90,
+    "first_install_artifact_at": "2026-11-14T20:50:07.032682+00:00",
+    "completed_at": "2026-11-14T20:58:28.913141+00:00",
+    "installation_and_debug_elapsed_minutes": 8.4,
+    "note": "时间范围从 Node 下载文件建立起计算，不含更早的文档阅读；未用满 90 分钟，按用户新指示提前结束。"
+  },
+  "checks": [
+    {
+      "id": "version_check",
+      "status": "PASS",
+      "actual": "npm 实时查询成功；当前系统 Node 不兼容，项目内安装兼容版本。"
+    },
+    {
+      "id": "install_plugin",
+      "status": "PASS",
+      "actual": "Installed plugin: openclaw-weixin; plugin 2.4.10 enabled."
+    },
+    {
+      "id": "config_validate",
+      "status": "PASS",
+      "actual": "Config valid: project .runtime/openclaw-state/openclaw.json"
+    },
+    {
+      "id": "gateway_start",
+      "status": "PASS",
+      "actual": "Gateway ready on loopback; model parentclaw/parentclaw."
+    },
+    {
+      "id": "qr_login_attempt",
+      "status": "DEFERRED_USER",
+      "actual": "腾讯插件成功生成二维码并自动过期刷新；未收到手机确认；已按用户指示终止。"
+    },
+    {
+      "id": "account_status",
+      "status": "NOT_CONNECTED",
+      "actual": "channelAccounts.openclaw-weixin = []"
+    },
+    {
+      "id": "gateway_model_bridge",
+      "status": "PASS",
+      "actual": "真实 Gateway 请求获得个性化建议；保存小绿后可取回。此项只验证本机桥接。",
+      "evidence": "weixin_gateway_bridge.json"
+    },
+    {
+      "id": "weixin_bidirectional",
+      "status": "DEFERRED_USER",
+      "expected": "微信发送测试文字，机器人在同一会话回复。",
+      "actual": "未执行：用户主动延后微信接入。"
+    },
+    {
+      "id": "weixin_reconnect",
+      "status": "DEFERRED_USER",
+      "expected": "Gateway 重启后微信仍可收发。",
+      "actual": "未执行：无已登录微信账号，且用户主动延后。"
+    },
+    {
+      "id": "owned_gateway_stop",
+      "status": "PASS",
+      "actual": "2026-11-14T17:57:53-03:00 SIGTERM; shutdown completed cleanly."
+    }
+  ],
+  "commands": [
+    "npm view openclaw version engines --json",
+    "npm view @tencent-weixin/openclaw-weixin version engines peerDependencies --json",
+    "npm install --prefix .runtime/openclaw --no-audit --no-fund openclaw@2026.11.3",
+    "python3 integrations/openclaw/cli.py plugins install @tencent-weixin/openclaw-weixin@2.4.10",
+    "python3 integrations/openclaw/cli.py prepare",
+    "python3 integrations/openclaw/cli.py config validate",
+    "python3 integrations/openclaw/cli.py channels login --channel openclaw-weixin",
+    "python3 integrations/openclaw/cli.py gateway run",
+    "python3 integrations/openclaw/cli.py channels status --json"
+  ],
+  "redaction": "无 API key、Gateway token、微信凭证、用户手机号或扫码链接。二维码仅曾保存在忽略目录 .runtime。"
+}

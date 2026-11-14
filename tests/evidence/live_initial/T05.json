@@ -1,0 +1,10 @@
+{
+  "id": "T05",
+  "title": "重启后加载配置",
+  "expected": "销毁应用实例后，用同一SQLite文件创建新实例，修改后的四项配置保持一致。",
+  "status": "FAIL",
+  "actual": {
+    "error": "AssertionError: "
+  },
+  "evidence": "tests/evidence/live_initial/T05.json"
+}

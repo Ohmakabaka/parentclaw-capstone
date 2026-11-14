@@ -1,0 +1,29 @@
+{
+  "id": "T07",
+  "title": "新会话取回",
+  "expected": "新旧会话ID不同；新会话提问回答小绿，并返回原记忆的来源。",
+  "status": "PASS",
+  "actual": {
+    "old_session_id": "d912a0c259314d4a8e02611d49a31ffa",
+    "new_session_id": "38add38711974c1d8087904e45d39a27",
+    "response": {
+      "reply": "您给新种的盆栽取名叫“小绿”。这是您让我保存的记忆。",
+      "session_id": "38add38711974c1d8087904e45d39a27",
+      "message_id": "071bbf0f81874a52b5c2664d05c8b5e2",
+      "provider": "memory",
+      "sources": [
+        {
+          "id": "e677d34ecc4b4d7eafa91bed00ec3d32",
+          "profile_id": "lin",
+          "content": "我给新种的盆栽取名叫小绿。",
+          "source_session_id": "d912a0c259314d4a8e02611d49a31ffa",
+          "source_message_id": "137ed039bb7d415888c7f87737e64de6",
+          "created_at": "2026-11-14T21:01:16.602723+00:00",
+          "updated_at": "2026-11-14T21:01:16.602723+00:00"
+        }
+      ],
+      "saved_memories": []
+    }
+  },
+  "evidence": "tests/evidence/T07.json"
+}

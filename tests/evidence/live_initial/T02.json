@@ -1,0 +1,10 @@
+{
+  "id": "T02",
+  "title": "林阿姨：通用与个性化对照",
+  "expected": "统一输入下，个性化回复与通用回复不同，提及园艺或做饭；温和简短，最多三句话；不串入其他家庭资料。",
+  "status": "FAIL",
+  "actual": {
+    "error": "AssertionError: 未出现该档案的兴趣相关内容"
+  },
+  "evidence": "tests/evidence/live_initial/T02.json"
+}

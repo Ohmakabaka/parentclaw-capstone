@@ -1,0 +1,33 @@
+{
+  "id": "T10",
+  "title": "档案隔离",
+  "expected": "林阿姨保存的盆栽记忆不出现在周叔叔或陈阿姨的长期记忆或新会话回复里；跨档案会话请求被拒绝。",
+  "status": "PASS",
+  "actual": {
+    "zhou": {
+      "memories": [],
+      "response": {
+        "reply": "目前没有保存这盆植物的名字。您可以告诉我，并用“请记住：”开头保存。",
+        "session_id": "2a39e07e2db6468aa08014eae8ba35bc",
+        "message_id": "264e6470fb4c4f13b1668592d4079856",
+        "provider": "memory",
+        "sources": [],
+        "saved_memories": []
+      },
+      "cross_session_http_status": 404
+    },
+    "chen": {
+      "memories": [],
+      "response": {
+        "reply": "目前没有保存这盆植物的名字。您可以告诉我，并用“请记住：”开头保存。",
+        "session_id": "20ec74da5f074a4f9398d99d6d0f09fd",
+        "message_id": "88e5cc6779ae4b579dc45edd30f7ac6d",
+        "provider": "memory",
+        "sources": [],
+        "saved_memories": []
+      },
+      "cross_session_http_status": 404
+    }
+  },
+  "evidence": "tests/evidence/live/T10.json"
+}

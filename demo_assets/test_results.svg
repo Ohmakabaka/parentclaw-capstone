@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">ParentClaw 本轮测试结果：10 项通过、0 项失败、2 项用户暂缓</title>
+  <desc id="desc">2026年11月14日，三组档案个性化通过真实火山方舟模型调用验证；配置、记忆和隔离通过本地应用与SQLite验证。微信双向收发和重连按用户要求暂缓；OpenClaw网关桥接已通过。13项pytest回归全部通过。</desc>
+  <defs><style>text{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}.title{font-size:45px;font-weight:600;fill:#2e4939}.subtitle{font-size:23px;fill:#839077}.kicker{font-size:15px;letter-spacing:2.8px;fill:#8b9a7c}.cardTitle{font-size:27px;font-weight:550;fill:#36533e}.body{font-size:23px;fill:#6e805f}.small{font-size:18px;fill:#89957d}.tiny{font-size:16px;fill:#8c9781}.number{font-size:69px;font-weight:550;fill:#416746}.metric{font-size:21px;fill:#819273}.passed{font-size:17px;fill:#6e8c55}.pending{fill:#a38b68}.code{font-size:16px;fill:#8d9b7e;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}</style></defs>
+  <rect width="1920" height="1080" fill="#f7f5ef"/>
+  <rect x="96" y="67" width="58" height="58" rx="20" fill="#3c654c"/>
+  <path d="M125 111V94m0 8c-12 0-18-7-18-18 12 0 18 6 18 18Zm0-8c0-12 7-18 18-18 0 12-6 18-18 18Z" fill="none" stroke="#eaf1dd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="178" y="87" class="kicker">PARENTCLAW · VALIDATION REPORT</text>
+  <text x="178" y="134" class="title">本地核心闭环已跑通，结果都有出处。</text>
+  <text x="98" y="186" class="subtitle">统一对照提问：「我今天有一小段空闲时间，你有什么建议？」</text>
+  <text x="1824" y="102" text-anchor="end" class="small">2026-11-14</text>
+  <text x="1824" y="133" text-anchor="end" class="tiny">三组虚构档案 · 本次运行样本</text>
+
+  <rect x="96" y="224" width="414" height="142" rx="20" fill="#e7eedc" stroke="#d9e4cb"/>
+  <text x="125" y="310" class="number">10</text><text x="238" y="281" class="cardTitle">项验收通过</text><text x="238" y="316" class="metric">PASS</text>
+  <rect x="534" y="224" width="414" height="142" rx="20" fill="#fffefa" stroke="#e2e6d8"/>
+  <text x="563" y="310" class="number">0</text><text x="658" y="281" class="cardTitle">项验收失败</text><text x="658" y="316" class="metric">FAIL</text>
+  <rect x="972" y="224" width="414" height="142" rx="20" fill="#f0e8da" stroke="#e5dac6"/>
+  <text x="1001" y="310" class="number pending">2</text><text x="1096" y="281" class="cardTitle">项用户暂缓</text><text x="1096" y="316" class="metric pending">DEFERRED_USER</text>
+  <rect x="1410" y="224" width="414" height="142" rx="20" fill="#fffefa" stroke="#e2e6d8"/>
+  <text x="1439" y="310" class="number">13</text><text x="1553" y="281" class="cardTitle">项回归通过</text><text x="1553" y="316" class="metric">pytest · 13 passed</text>
+
+  <rect x="96" y="398" width="552" height="493" rx="22" fill="#fffefa" stroke="#dfe5d5"/>
+  <text x="126" y="446" class="cardTitle">个性化对照 · 真实模型</text>
+  <rect x="126" y="464" width="230" height="31" rx="15" fill="#e8efdc"/><text x="241" y="485" text-anchor="middle" class="passed">火山方舟官方 API</text>
+  <text x="126" y="525" class="small">doubao-seed-evolving · T02–T04</text>
+  <line x1="126" y1="550" x2="618" y2="550" stroke="#e4e8da"/>
+  <text x="126" y="588" class="body">林阿姨</text><text x="609" y="588" text-anchor="end" class="passed">✓ PASS</text>
+  <text x="126" y="625" class="small">阳台薄荷与番茄 · 温和、最多三句话</text>
+  <text x="126" y="682" class="body">周叔叔</text><text x="609" y="682" text-anchor="end" class="passed">✓ PASS</text>
+  <text x="126" y="719" class="small">象棋残局与明清历史 · 三条建议</text>
+  <text x="126" y="776" class="body">陈阿姨</text><text x="609" y="776" text-anchor="end" class="passed">✓ PASS</text>
+  <text x="126" y="813" class="small">楷书与河边散步 · 一个自然追问</text>
+  <text x="126" y="862" class="tiny">每组均保存通用 / 个性化完整回复。</text>
+
+  <rect x="684" y="398" width="552" height="493" rx="22" fill="#fffefa" stroke="#dfe5d5"/>
+  <text x="714" y="446" class="cardTitle">配置与记忆 · 本地验证</text>
+  <text x="714" y="484" class="small">真实应用 + 独立磁盘 SQLite</text>
+  <line x1="714" y1="509" x2="1206" y2="509" stroke="#e4e8da"/>
+  <text x="714" y="551" class="passed">✓</text><text x="749" y="551" class="body">T01　配置保存</text>
+  <text x="714" y="596" class="passed">✓</text><text x="749" y="596" class="body">T05　新应用实例恢复配置</text>
+  <text x="714" y="641" class="passed">✓</text><text x="749" y="641" class="body">T06　保存新事实“小绿”</text>
+  <text x="714" y="686" class="passed">✓</text><text x="749" y="686" class="body">T07　新会话取回与来源</text>
+  <text x="714" y="731" class="passed">✓</text><text x="749" y="731" class="body">T08　更新为“青青”</text>
+  <text x="714" y="776" class="passed">✓</text><text x="749" y="776" class="body">T09　移除后不再检索</text>
+  <text x="714" y="821" class="passed">✓</text><text x="749" y="821" class="body">T10　三组档案隔离</text>
+  <text x="714" y="862" class="tiny">盆栽演示采用确定性记忆服务，非模型推理。</text>
+
+  <rect x="1272" y="398" width="552" height="493" rx="22" fill="#fcf9f1" stroke="#e6dcc9"/>
+  <text x="1302" y="446" class="cardTitle">微信端到端 · 用户暂缓</text>
+  <text x="1302" y="484" class="small pending">扫码与真实设备验证尚未执行</text>
+  <line x1="1302" y1="509" x2="1794" y2="509" stroke="#e7decd"/>
+  <text x="1302" y="560" class="body">T11　微信双向文本收发</text>
+  <text x="1302" y="597" class="small pending">DEFERRED_USER</text>
+  <text x="1302" y="653" class="body">T12　网关重启后微信重连</text>
+  <text x="1302" y="690" class="small pending">DEFERRED_USER</text>
+  <rect x="1302" y="728" width="492" height="119" rx="13" fill="#edf1e3" stroke="#dfe5d0"/>
+  <text x="1324" y="766" font-size="21" fill="#6f855b">✓ OpenClaw 网关桥接已验证</text>
+  <text x="1324" y="800" class="tiny">HTTP：个性化回复、保存、取回</text>
+  <text x="1324" y="827" class="tiny">此结果不能替代真实微信收发证据。</text>
+  <text x="1302" y="874" class="tiny pending">二维码已生成；按用户要求未登录微信。</text>
+
+  <line x1="96" y1="934" x2="1824" y2="934" stroke="#dfe5d5"/>
+  <text x="98" y="973" class="small">证据：tests/evidence/live/results.json · tests/evidence/pytest.txt · tests/evidence/weixin_gateway_bridge.json</text>
+  <text x="98" y="1013" class="tiny">个性化为本次样本观察；家庭细节需结合原文核对，尚未进行真实家庭用户研究。13 项回归与 12 项验收是不同测试集合。</text>
+</svg>

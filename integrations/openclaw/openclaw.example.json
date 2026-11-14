@@ -1,0 +1,80 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "loopback",
+    "port": 18789,
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "parentclaw/parentclaw"
+      },
+      "workspace": "${OPENCLAW_WORKSPACE_DIR}",
+      "skipBootstrap": true,
+      "heartbeat": {
+        "every": "0m"
+      }
+    }
+  },
+  "models": {
+    "mode": "replace",
+    "providers": {
+      "parentclaw": {
+        "baseUrl": "http://127.0.0.1:8765/v1",
+        "apiKey": "${BRIDGE_API_KEY}",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "parentclaw",
+            "name": "ParentClaw 陪爸妈",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 32000,
+            "maxTokens": 1024,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "tools": {
+    "profile": "minimal",
+    "deny": [
+      "*"
+    ]
+  },
+  "session": {
+    "dmScope": "per-account-channel-peer"
+  },
+  "plugins": {
+    "allow": [
+      "openclaw-weixin"
+    ],
+    "entries": {
+      "openclaw-weixin": {
+        "enabled": true
+      }
+    },
+    "slots": {
+      "memory": "none"
+    }
+  }
+}

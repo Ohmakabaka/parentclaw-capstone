@@ -1,0 +1,53 @@
+{
+  "id": "T04",
+  "title": "陈阿姨：通用与个性化对照",
+  "expected": "统一输入下，个性化回复与通用回复不同，提及书法或散步；自然且恰有一个追问；不串入其他家庭资料。",
+  "status": "PASS",
+  "actual": {
+    "profile_id": "chen",
+    "profile": {
+      "id": "chen",
+      "name": "陈阿姨",
+      "style": "回复自然亲切，包含一个适当的追问；不用连续多个问题，不强行建议。",
+      "interests": [
+        "书法",
+        "散步"
+      ],
+      "family_background": "虚构家庭：陈阿姨，64岁，退休小学教师，和丈夫老陈住在杭州。女儿陈宁在成都工作，通常周三晚上联系。家中备有毛笔和练字纸，喜欢临楷书，常在小区附近的河边步道散步。"
+    },
+    "prompt": "我今天有一小段空闲时间，你有什么建议？",
+    "generic": {
+      "reply": "我是AI助手陪爸妈～给你几个适配短空闲的轻量建议，按需选就好：\n✅ 想放空放松：做5分钟肩颈拉伸、望远处绿植发呆，或是泡杯热饮慢慢喝，尽量别刷无限信息流，很容易不小心超时\n✅ 想活动下：绕着室内/楼下走两圈晒晒太阳，或是做几组靠墙静蹲\n✅ 想清小杂事：回一条拖着的消息、整理下手边杂物、列好接下来3件待办，都是几分钟能做完的\n✅ 想摸鱼：玩一局短时长小游戏、看两页轻松短文/漫画，别开长剧就行",
+      "session_id": "33709a16a41f4384a4466d8d87f25067",
+      "message_id": "496d52b6a7ee46aab13e7a74aadae216",
+      "provider": "openai",
+      "sources": [],
+      "saved_memories": []
+    },
+    "personalized": {
+      "reply": "我是AI陪聊助手呀~ 这会儿要是天不晒，去家附近河边步道慢走会儿吹吹风挺舒服的；想待在家的话，摊开毛笔写半页楷书也很静心。你这会儿更想出门动动还是在家歇着？",
+      "session_id": "a0fd7ac4f29140c8bcdcbff39a6a30cb",
+      "message_id": "a9d3ace0c7a748cbb77911056f01a784",
+      "provider": "openai",
+      "sources": [],
+      "saved_memories": []
+    },
+    "rubric": {
+      "interest_relevance": {
+        "pass": true,
+        "criterion": "至少出现该档案的一项兴趣相关关键词"
+      },
+      "expression_style": {
+        "pass": true,
+        "criterion": "一个问号"
+      },
+      "family_accuracy": {
+        "pass": true,
+        "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+        "profile_ground_truth": "虚构家庭：陈阿姨，64岁，退休小学教师，和丈夫老陈住在杭州。女儿陈宁在成都工作，通常周三晚上联系。家中备有毛笔和练字纸，喜欢临楷书，常在小区附近的河边步道散步。",
+        "manual_review": "见 comparison.md 原文对照；未进行用户研究"
+      }
+    }
+  },
+  "evidence": "tests/evidence/live/T04.json"
+}
