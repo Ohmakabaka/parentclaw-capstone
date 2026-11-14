@@ -11,6 +11,7 @@ CP191 nano capstone 的本地原型：子女配置虚构家庭档案，父母在
 需要 Python 3.11+（本轮使用 Python 3.12.4）。首次克隆仓库时执行下列步骤；已有 `.env` 时保留原配置。
 
 ```bash
+git clone https://github.com/Ohmakabaka/parentclaw-capstone.git parentclaw
 cd parentclaw
 python3 -m venv .venv
 source .venv/bin/activate
@@ -19,7 +20,7 @@ test -f .env || cp .env.example .env
 ./scripts/start.sh
 ```
 
-浏览器打开 **http://127.0.0.1:8765**。在本次交付目录中，`.venv` 和本地 `.env` 已准备好，直接运行 `./scripts/start.sh` 即可；如果端口已被本项目占用，直接打开网页。停止服务按 Ctrl+C。
+浏览器打开 [http://127.0.0.1:8765](http://127.0.0.1:8765)。在本次交付目录中，`.venv` 和本地 `.env` 已准备好，直接运行 `./scripts/start.sh` 即可；如果端口已被本项目占用，直接打开网页。停止服务按 Ctrl+C。
 
 `.env.example` 默认使用 `MODEL_PROVIDER=offline`，无密钥也能演示 UI 与记忆流程；界面会明确显示“离线演示 · 规则回复”。该模式不代表模型能力验证。本轮真实模型验证使用已有的方舟官方 Agent Plan API 与 `doubao-seed-evolving`，结果单独保存在 `tests/evidence/live/`。
 
