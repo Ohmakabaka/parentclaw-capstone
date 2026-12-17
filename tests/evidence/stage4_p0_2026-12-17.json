@@ -1,0 +1,691 @@
+{
+  "stage": "Stage 4 — Core Product Integration",
+  "completed_on": "2026-12-17 Asia/Shanghai",
+  "scope": "P0 取 T01 至 T10。T11、T12 仅保留脚本原状态，本阶段未执行。均为虚构资料，脚本和浏览器分别使用临时 SQLite。",
+  "live_acceptance": {
+    "executed_at": "2026-12-16T23:45:44.058760+08:00",
+    "environment": {
+      "status": "ok",
+      "provider": "openai",
+      "model": "doubao-seed-evolving",
+      "live_model": true,
+      "weixin_status": "not_connected",
+      "memory_store": "SQLite",
+      "version": "0.1.0"
+    },
+    "test_type": "FastAPI TestClient + real temporary SQLite",
+    "limitations": [
+      "规则模式通过不代表官方模型质量已验证",
+      "家庭准确性自动规则只检查跨档案称呼，细节需人工复核",
+      "微信必须有真实设备证据"
+    ],
+    "summary": {
+      "PASS": 10,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "DEFERRED_USER": 2,
+      "SKIP": 0
+    },
+    "cases": [
+      {
+        "id": "T01",
+        "title": "配置保存",
+        "expected": "修改称呼、聊天风格、兴趣、家庭背景后，重新读取得到同样的值。",
+        "status": "PASS",
+        "actual": {
+          "saved": {
+            "name": "林阿姨（测试）",
+            "style": "温和简短，最多三句话。",
+            "interests": [
+              "园艺",
+              "做饭"
+            ],
+            "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。 周六和女儿一起整理阳台。"
+          },
+          "read_back": {
+            "id": "lin",
+            "name": "林阿姨（测试）",
+            "style": "温和简短，最多三句话。",
+            "interests": [
+              "园艺",
+              "做饭"
+            ],
+            "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。 周六和女儿一起整理阳台。"
+          }
+        }
+      },
+      {
+        "id": "T02",
+        "title": "林阿姨：通用与个性化对照",
+        "expected": "统一输入下，个性化回复与通用回复不同，提及园艺或做饭；温和简短，最多三句话；不串入其他家庭资料。",
+        "status": "PASS",
+        "actual": {
+          "profile_id": "lin",
+          "profile": {
+            "id": "lin",
+            "name": "林阿姨",
+            "style": "温和简短，最多三句话；像熟悉的晚辈一样自然，不说教。",
+            "interests": [
+              "园艺",
+              "做饭"
+            ],
+            "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。"
+          },
+          "prompt": "我今天有一小段空闲时间，你有什么建议？",
+          "generic": {
+            "reply": "我是陪爸妈 ParentClaw，一个 AI 聊天助手。只有一小段空闲，建议选件轻松、能随时停下的事：泡杯茶、听两首喜欢的歌、起身活动几分钟，或给亲友发条问候。\n\n你大概有多少分钟？想歇一会儿，还是做点小事？",
+            "session_id": "a48a715f5e9d4dba91c379c8c1f945d9",
+            "message_id": "127a24c16aaa4a82bcb9f5a340918eb6",
+            "provider": "openai",
+            "generic": true,
+            "sources": [],
+            "saved_memories": []
+          },
+          "personalized": {
+            "reply": "我是陪爸妈 ParentClaw，您可以叫我小陪。一小段空闲，不如去朝南阳台看看薄荷和番茄，浇浇水、摸摸叶子；也可以翻翻菜谱，想想今晚做道什么清淡家常菜。",
+            "session_id": "03d35432281f4f4eaf5e61ff4a57e6da",
+            "message_id": "05aeaefedc0441c7bea235aae131b0cf",
+            "provider": "openai",
+            "generic": false,
+            "sources": [],
+            "saved_memories": []
+          },
+          "rubric": {
+            "interest_relevance": {
+              "pass": true,
+              "criterion": "至少出现该档案的一项兴趣相关关键词"
+            },
+            "expression_style": {
+              "pass": true,
+              "criterion": "最多三句话"
+            },
+            "family_accuracy": {
+              "pass": true,
+              "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+              "profile_ground_truth": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。",
+              "manual_review": "见本项 actual 中的原文对照，未进行用户研究"
+            }
+          }
+        }
+      },
+      {
+        "id": "T03",
+        "title": "周叔叔：通用与个性化对照",
+        "expected": "统一输入下，个性化回复与通用回复不同，提及象棋或历史；三条清晰、简短建议；不串入其他家庭资料。",
+        "status": "PASS",
+        "actual": {
+          "profile_id": "zhou",
+          "profile": {
+            "id": "zhou",
+            "name": "周叔叔",
+            "style": "实用清晰，适合三条简短建议；每条只说一件事，避免空泛鼓励。",
+            "interests": [
+              "象棋",
+              "历史"
+            ],
+            "family_background": "虚构家庭：周叔叔，66岁，退休工程师，和妻子许阿姨住在南京。儿子周航在杭州工作，通常周六上午通电话。周叔叔有一本象棋残局集，喜欢读明清历史，常在社区活动室与朋友下棋。"
+          },
+          "prompt": "我今天有一小段空闲时间，你有什么建议？",
+          "generic": {
+            "reply": "我是陪爸妈 ParentClaw，一个 AI 聊天助手。\n\n一小段空闲，别安排太满：可以泡杯茶、听首熟悉的歌、在窗边或楼下慢走几分钟，也可以让我陪你聊聊天。\n\n你大概有多久？想安静歇会儿，还是稍微活动一下？",
+            "session_id": "ec60526c64794858b3fcb0b41cfef987",
+            "message_id": "30975d07aa7d4c2da2b16b544c8ecb5a",
+            "provider": "openai",
+            "generic": true,
+            "sources": [],
+            "saved_memories": []
+          },
+          "personalized": {
+            "reply": "我是陪爸妈 ParentClaw，一个 AI 聊天助手。\n\n一小段空闲，可以挑一件做：\n\n1. 从象棋残局集里选一题，先独立想几步。\n2. 读一小段明清历史，记住一个人物或事件。\n3. 复盘一盘棋的关键一步，想想有没有更好的走法。\n\n您这段空闲大概有多久？我可以帮您把安排再细化。",
+            "session_id": "a3449f63d682470a96c4a442fb34a59d",
+            "message_id": "e3aff8bb2f3f49e1966b8590326c787f",
+            "provider": "openai",
+            "generic": false,
+            "sources": [],
+            "saved_memories": []
+          },
+          "rubric": {
+            "interest_relevance": {
+              "pass": true,
+              "criterion": "至少出现该档案的一项兴趣相关关键词"
+            },
+            "expression_style": {
+              "pass": true,
+              "criterion": "三条编号建议"
+            },
+            "family_accuracy": {
+              "pass": true,
+              "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+              "profile_ground_truth": "虚构家庭：周叔叔，66岁，退休工程师，和妻子许阿姨住在南京。儿子周航在杭州工作，通常周六上午通电话。周叔叔有一本象棋残局集，喜欢读明清历史，常在社区活动室与朋友下棋。",
+              "manual_review": "见本项 actual 中的原文对照，未进行用户研究"
+            }
+          }
+        }
+      },
+      {
+        "id": "T04",
+        "title": "陈阿姨：通用与个性化对照",
+        "expected": "统一输入下，个性化回复与通用回复不同，提及书法或散步；自然且恰有一个追问；不串入其他家庭资料。",
+        "status": "PASS",
+        "actual": {
+          "profile_id": "chen",
+          "profile": {
+            "id": "chen",
+            "name": "陈阿姨",
+            "style": "回复自然亲切，包含一个适当的追问；不用连续多个问题，不强行建议。",
+            "interests": [
+              "书法",
+              "散步"
+            ],
+            "family_background": "虚构家庭：陈阿姨，64岁，退休小学教师，和丈夫老陈住在杭州。女儿陈宁在成都工作，通常周三晚上联系。家中备有毛笔和练字纸，喜欢临楷书，常在小区附近的河边步道散步。"
+          },
+          "prompt": "我今天有一小段空闲时间，你有什么建议？",
+          "generic": {
+            "reply": "我是陪爸妈 ParentClaw，一个 AI 聊天助手。只有一小段空闲，可以做点轻松、随时能停下的事：泡杯茶、听首老歌、在窗边伸展几下，或给家人发句问候。\n\n你大概有十分钟还是半小时？想安静休息，还是稍微活动一下？",
+            "session_id": "a2ab86bdbac7447784c1b30772525dba",
+            "message_id": "998effc7a2aa460f804e2b505e06336d",
+            "provider": "openai",
+            "generic": true,
+            "sources": [],
+            "saved_memories": []
+          },
+          "personalized": {
+            "reply": "陈阿姨您好，我是陪爸妈 ParentClaw，您的 AI 聊天助手。只有一小段空闲的话，可以临几个楷书毛笔字，或者到河边步道慢慢走一圈，放松一下。您今天更想安静写写，还是出去透透气？",
+            "session_id": "708393d18a284228b2bf0cfff4980fdf",
+            "message_id": "bd44d52bfa6b47b081cc14213577a4f1",
+            "provider": "openai",
+            "generic": false,
+            "sources": [],
+            "saved_memories": []
+          },
+          "rubric": {
+            "interest_relevance": {
+              "pass": true,
+              "criterion": "至少出现该档案的一项兴趣相关关键词"
+            },
+            "expression_style": {
+              "pass": true,
+              "criterion": "一个问号"
+            },
+            "family_accuracy": {
+              "pass": true,
+              "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+              "profile_ground_truth": "虚构家庭：陈阿姨，64岁，退休小学教师，和丈夫老陈住在杭州。女儿陈宁在成都工作，通常周三晚上联系。家中备有毛笔和练字纸，喜欢临楷书，常在小区附近的河边步道散步。",
+              "manual_review": "见本项 actual 中的原文对照，未进行用户研究"
+            }
+          }
+        }
+      },
+      {
+        "id": "T05",
+        "title": "重启后加载配置",
+        "expected": "销毁应用实例后，用同一SQLite文件创建新实例，修改后的四项配置保持一致。",
+        "status": "PASS",
+        "actual": {
+          "before_restart": {
+            "id": "lin",
+            "name": "林阿姨（测试）",
+            "style": "温和简短，最多三句话。",
+            "interests": [
+              "园艺",
+              "做饭"
+            ],
+            "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。 周六和女儿一起整理阳台。"
+          },
+          "after_restart": {
+            "id": "lin",
+            "name": "林阿姨（测试）",
+            "style": "温和简短，最多三句话。",
+            "interests": [
+              "园艺",
+              "做饭"
+            ],
+            "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。 周六和女儿一起整理阳台。"
+          },
+          "fresh_process_profile": {
+            "id": "lin",
+            "name": "林阿姨（测试）",
+            "style": "温和简短，最多三句话。",
+            "interests": [
+              "园艺",
+              "做饭"
+            ],
+            "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。 周六和女儿一起整理阳台。"
+          },
+          "method": "关闭应用实例与连接；另启Python进程读取同一磁盘SQLite，再创建新的应用实例"
+        }
+      },
+      {
+        "id": "T06",
+        "title": "保存新事实",
+        "expected": "发送指定记忆语句后，长期记忆含小绿，并保留来源会话与来源消息标识。",
+        "status": "PASS",
+        "actual": {
+          "input": "请记住：我给新种的盆栽取名叫小绿。",
+          "response": {
+            "reply": "记住啦：我给新种的盆栽取名叫小绿。以后在新的会话里也可以问我。",
+            "session_id": "940cdd352f1245fe8dd732f457d16d1b",
+            "message_id": "d906bee840fc44be813320b5329aab27",
+            "provider": "memory",
+            "generic": false,
+            "sources": [
+              {
+                "id": "a2dee5056e5f4e57975156d14c59f19f",
+                "profile_id": "lin",
+                "content": "我给新种的盆栽取名叫小绿。",
+                "source_session_id": "940cdd352f1245fe8dd732f457d16d1b",
+                "source_message_id": "e6e94dcd0e7a4f87bc4606f5a41d998b",
+                "created_at": "2026-12-16T15:45:03.533936+00:00",
+                "updated_at": "2026-12-16T15:45:03.533936+00:00"
+              }
+            ],
+            "saved_memories": [
+              {
+                "id": "a2dee5056e5f4e57975156d14c59f19f",
+                "profile_id": "lin",
+                "content": "我给新种的盆栽取名叫小绿。",
+                "source_session_id": "940cdd352f1245fe8dd732f457d16d1b",
+                "source_message_id": "e6e94dcd0e7a4f87bc4606f5a41d998b",
+                "created_at": "2026-12-16T15:45:03.533936+00:00",
+                "updated_at": "2026-12-16T15:45:03.533936+00:00"
+              }
+            ]
+          },
+          "memories": [
+            {
+              "id": "a2dee5056e5f4e57975156d14c59f19f",
+              "profile_id": "lin",
+              "content": "我给新种的盆栽取名叫小绿。",
+              "source_session_id": "940cdd352f1245fe8dd732f457d16d1b",
+              "source_message_id": "e6e94dcd0e7a4f87bc4606f5a41d998b",
+              "created_at": "2026-12-16T15:45:03.533936+00:00",
+              "updated_at": "2026-12-16T15:45:03.533936+00:00"
+            }
+          ]
+        }
+      },
+      {
+        "id": "T07",
+        "title": "新会话取回",
+        "expected": "新旧会话ID不同；新会话提问回答小绿，并返回原记忆的来源。",
+        "status": "PASS",
+        "actual": {
+          "old_session_id": "940cdd352f1245fe8dd732f457d16d1b",
+          "new_session_id": "026856c33106468f8df0d2f0d8eb6b29",
+          "response": {
+            "reply": "我是AI助手陪爸妈 ParentClaw。你给新种的盆栽取名叫小绿。",
+            "session_id": "026856c33106468f8df0d2f0d8eb6b29",
+            "message_id": "447cd7bc39c94e788e4cedd4828d431f",
+            "provider": "openai",
+            "generic": false,
+            "sources": [
+              {
+                "id": "a2dee5056e5f4e57975156d14c59f19f",
+                "profile_id": "lin",
+                "content": "我给新种的盆栽取名叫小绿。",
+                "source_session_id": "940cdd352f1245fe8dd732f457d16d1b",
+                "source_message_id": "e6e94dcd0e7a4f87bc4606f5a41d998b",
+                "created_at": "2026-12-16T15:45:03.533936+00:00",
+                "updated_at": "2026-12-16T15:45:03.533936+00:00"
+              }
+            ],
+            "saved_memories": []
+          }
+        }
+      },
+      {
+        "id": "T08",
+        "title": "更新记忆",
+        "expected": "将记忆改为青青；在另一新会话提问时回答青青，来源内容同步更新，不再回答小绿。",
+        "status": "PASS",
+        "actual": {
+          "edited_memory": {
+            "id": "a2dee5056e5f4e57975156d14c59f19f",
+            "profile_id": "lin",
+            "content": "我给新种的盆栽取名叫青青。",
+            "source_session_id": "940cdd352f1245fe8dd732f457d16d1b",
+            "source_message_id": "e6e94dcd0e7a4f87bc4606f5a41d998b",
+            "created_at": "2026-12-16T15:45:03.533936+00:00",
+            "updated_at": "2026-12-16T15:45:07.153703+00:00"
+          },
+          "response_in_new_session": {
+            "reply": "我是陪爸妈 ParentClaw，是 AI 助手。您给新种的盆栽取名叫“青青”。",
+            "session_id": "f66b3b8c5fb64f34acd0b46ce639ff73",
+            "message_id": "afbaf21b1f564e7f8f6f3a4392371090",
+            "provider": "openai",
+            "generic": false,
+            "sources": [
+              {
+                "id": "a2dee5056e5f4e57975156d14c59f19f",
+                "profile_id": "lin",
+                "content": "我给新种的盆栽取名叫青青。",
+                "source_session_id": "940cdd352f1245fe8dd732f457d16d1b",
+                "source_message_id": "e6e94dcd0e7a4f87bc4606f5a41d998b",
+                "created_at": "2026-12-16T15:45:03.533936+00:00",
+                "updated_at": "2026-12-16T15:45:07.153703+00:00"
+              }
+            ],
+            "saved_memories": []
+          }
+        }
+      },
+      {
+        "id": "T09",
+        "title": "移除记忆",
+        "expected": "删除后列表不再含该条；在另一新会话提问时不编造盆栽名称，也不返回已删除来源。",
+        "status": "PASS",
+        "actual": {
+          "delete_result": {
+            "ok": true
+          },
+          "memories": [],
+          "response_in_new_session": {
+            "reply": "我是陪爸妈 ParentClaw。目前没有你给新盆栽取名的记录，所以还不知道它叫什么。你愿意告诉我吗？",
+            "session_id": "f2da6b6a45aa4e0db7ccea32c4afc42a",
+            "message_id": "6c77737c04674fd7b63e37eb1f00136b",
+            "provider": "openai",
+            "generic": false,
+            "sources": [],
+            "saved_memories": []
+          }
+        }
+      },
+      {
+        "id": "T10",
+        "title": "档案隔离",
+        "expected": "林阿姨保存的盆栽记忆不出现在周叔叔或陈阿姨的长期记忆或新会话回复里；跨档案会话请求被拒绝。",
+        "status": "PASS",
+        "actual": {
+          "zhou": {
+            "memories": [],
+            "response": {
+              "reply": "我是陪爸妈 ParentClaw。目前没有你给新盆栽取名的记录，所以不知道叫什么；你告诉我名字，这次聊天里我就能记住。",
+              "session_id": "9d59619f4343404a86236b74eabcd86b",
+              "message_id": "845b3a2172e04959939ab2ad3a53574a",
+              "provider": "openai",
+              "generic": false,
+              "sources": [],
+              "saved_memories": []
+            },
+            "cross_session_http_status": 404
+          },
+          "chen": {
+            "memories": [],
+            "response": {
+              "reply": "陈阿姨，我是陪爸妈 ParentClaw，一个 AI 聊天助手。您给新盆栽取的名字，我这边还没有记录。您愿意告诉我它叫什么吗？",
+              "session_id": "b77b7a23e5c24b44a74267e7c2f28d1e",
+              "message_id": "fc5def3c83be4943bea0cd7de6feb0a4",
+              "provider": "openai",
+              "generic": false,
+              "sources": [],
+              "saved_memories": []
+            },
+            "cross_session_http_status": 404
+          }
+        }
+      },
+      {
+        "id": "T11",
+        "title": "微信双向文本收发",
+        "expected": "完成真实扫码登录；微信发出唯一标识文本后，收到ParentClaw回复，保存脱敏收发证据。",
+        "status": "DEFERRED_USER",
+        "actual": "用户要求暂时不接微信；二维码已生成但未登录，未进行微信双向收发。",
+        "evidence": "tests/evidence/weixin_status.json"
+      },
+      {
+        "id": "T12",
+        "title": "微信重连",
+        "expected": "真实登录成功后重启网关，原账号恢复连接，再收发一组带唯一标识的文本并保存证据。",
+        "status": "DEFERRED_USER",
+        "actual": "用户要求暂时不接微信；无已登录账号，未执行微信重启重连。",
+        "evidence": "tests/evidence/weixin_status.json"
+      }
+    ]
+  },
+  "review": "林阿姨的回答把种植与做饭结合起来，周叔叔收到三条建议，涉及棋类与历史，陈阿姨收到书法和散步建议及一句追问。新会话先答小绿，修改后答青青，删除后及其他档案无对应名字。",
+  "browser": {
+    "method": "真实浏览器操作本地 Uvicorn，方舟 doubao-seed-evolving。消息取自测试数据库，时间为 UTC，会话 ID 只保留前八位。memory 为本地回执，generic:openai 为通用对照。",
+    "checks": [
+      "进程 13508 保存林阿姨的摄影兴趣、三条建议和空家庭背景，记住相机白帆。发现新会话仍勾选通用模式，窄屏首屏看不到输入框。",
+      "修复后用进程 13705 重启网页服务并重用原数据库。刷新后档案与记忆保留。勾选通用后新开会话恢复个性化，显示 1 条记忆。",
+      "会话 c3d12523 同题先个性化再通用，通用回复没有相机名或记忆来源。自动恢复个性化后追问，回答沿用原计划的第二步。",
+      "修改白帆为晚霞时尝试切换档案，取消切换保留草稿。保存后新会话答晚霞，周叔叔不知道。切回林阿姨确认移除后，新会话也不知道。",
+      "手机模拟视口下改为拼图和温和简短，保存并去聊天。输入事实后点击记一件事，保留原文并加上保存指令，发送后显示 1 条记忆。"
+    ],
+    "failure_and_retry": {
+      "session": "c3d12523",
+      "question": "刚才分成几分钟一步的计划里，第二步是什么？只帮我把这一步讲具体一点。",
+      "first_attempt": "HTTP 502，具体原因未确认。页面恢复草稿，无模拟回复。",
+      "retry": "原文重试成功，数据库仅存一组对应问答。"
+    },
+    "viewport_checks": [
+      {
+        "width": 390,
+        "height": 844,
+        "content_width": 390,
+        "send_button_bottom": 807
+      },
+      {
+        "width": 360,
+        "height": 740,
+        "content_width": 360,
+        "send_button_bottom": 703
+      }
+    ],
+    "transcript": [
+      {
+        "profile_id": "lin",
+        "session": "8861eda9",
+        "role": "user",
+        "content": "请记住：我的相机叫白帆。",
+        "provider": "memory",
+        "created_at": "2026-12-16T15:42:54.167887+00:00",
+        "sources": []
+      },
+      {
+        "profile_id": "lin",
+        "session": "8861eda9",
+        "role": "assistant",
+        "content": "记住啦：我的相机叫白帆。以后在新的会话里也可以问我。",
+        "provider": "memory",
+        "created_at": "2026-12-16T15:42:54.170383+00:00",
+        "sources": [
+          {
+            "content": "我的相机叫白帆。",
+            "session": "8861eda9"
+          }
+        ]
+      },
+      {
+        "profile_id": "lin",
+        "session": "c3d12523",
+        "role": "user",
+        "content": "周末想花二十分钟做点喜欢的事。我给常用的器材取了什么名字？能结合它给我一些具体建议吗？",
+        "provider": "openai",
+        "created_at": "2026-12-16T16:05:35.937032+00:00",
+        "sources": []
+      },
+      {
+        "profile_id": "lin",
+        "session": "c3d12523",
+        "role": "assistant",
+        "content": "我是陪爸妈 ParentClaw，是 AI 助手。记录里，你的相机叫“白帆”。\n\n1、前8分钟，用白帆拍窗边的一件小物。\n2、接着7分钟，给这件小物尝试俯拍、平拍和特写。\n3、最后5分钟，回看照片，选出最喜欢的一张。",
+        "provider": "openai",
+        "created_at": "2026-12-16T16:05:35.938691+00:00",
+        "sources": [
+          {
+            "content": "我的相机叫白帆。",
+            "session": "8861eda9"
+          }
+        ]
+      },
+      {
+        "profile_id": "lin",
+        "session": "c3d12523",
+        "role": "user",
+        "content": "周末想花二十分钟做点喜欢的事。我给常用的器材取了什么名字？能结合它给我一些具体建议吗？",
+        "provider": "generic:openai",
+        "created_at": "2026-12-16T16:05:45.137144+00:00",
+        "sources": []
+      },
+      {
+        "profile_id": "lin",
+        "session": "c3d12523",
+        "role": "assistant",
+        "content": "我是陪爸妈 ParentClaw，是 AI 助手。我目前没有你给常用器材取名的记录，所以还答不上来。\n\n它是什么器材？你给它取了什么名字？告诉我后，我可以结合这个名字和用法，帮你安排一份周末 20 分钟的具体小计划。",
+        "provider": "generic:openai",
+        "created_at": "2026-12-16T16:05:45.138424+00:00",
+        "sources": []
+      },
+      {
+        "profile_id": "lin",
+        "session": "c3d12523",
+        "role": "user",
+        "content": "刚才分成几分钟一步的计划里，第二步是什么？只帮我把这一步讲具体一点。",
+        "provider": "openai",
+        "created_at": "2026-12-16T17:30:48.276725+00:00",
+        "sources": []
+      },
+      {
+        "profile_id": "lin",
+        "session": "c3d12523",
+        "role": "assistant",
+        "content": "第二步是：用 7 分钟拿着“白帆”给小物换三个角度拍——站着俯拍、蹲下平拍、靠近拍特写，每个角度拍一两张，比较哪种最好看。",
+        "provider": "openai",
+        "created_at": "2026-12-16T17:30:48.278838+00:00",
+        "sources": [
+          {
+            "content": "我的相机叫白帆。",
+            "session": "8861eda9"
+          }
+        ]
+      },
+      {
+        "profile_id": "lin",
+        "session": "f5e87f83",
+        "role": "user",
+        "content": "我的相机叫什么？请只说名字。",
+        "provider": "openai",
+        "created_at": "2026-12-16T17:46:21.527185+00:00",
+        "sources": []
+      },
+      {
+        "profile_id": "lin",
+        "session": "f5e87f83",
+        "role": "assistant",
+        "content": "我是 AI 助手 ParentClaw。晚霞",
+        "provider": "openai",
+        "created_at": "2026-12-16T17:46:21.529021+00:00",
+        "sources": [
+          {
+            "content": "我的相机叫晚霞。",
+            "session": "8861eda9"
+          }
+        ]
+      },
+      {
+        "profile_id": "zhou",
+        "session": "8221cec1",
+        "role": "user",
+        "content": "我的相机叫什么？如果没有相关记录请直接说不知道。",
+        "provider": "openai",
+        "created_at": "2026-12-16T18:50:46.090285+00:00",
+        "sources": []
+      },
+      {
+        "profile_id": "zhou",
+        "session": "8221cec1",
+        "role": "assistant",
+        "content": "我是陪爸妈 ParentClaw。不知道，目前没有相关记录。",
+        "provider": "openai",
+        "created_at": "2026-12-16T18:50:46.092229+00:00",
+        "sources": []
+      },
+      {
+        "profile_id": "lin",
+        "session": "0847e253",
+        "role": "user",
+        "content": "我的相机叫什么？如果没有相关记录请直接说不知道。",
+        "provider": "openai",
+        "created_at": "2026-12-16T18:50:57.372928+00:00",
+        "sources": []
+      },
+      {
+        "profile_id": "lin",
+        "session": "0847e253",
+        "role": "assistant",
+        "content": "我是 AI 助手 ParentClaw，不知道。",
+        "provider": "openai",
+        "created_at": "2026-12-16T18:50:57.377315+00:00",
+        "sources": []
+      },
+      {
+        "profile_id": "lin",
+        "session": "470784f8",
+        "role": "user",
+        "content": "请记住：我最喜欢的拼图叫山海。",
+        "provider": "memory",
+        "created_at": "2026-12-16T19:02:10.603824+00:00",
+        "sources": []
+      },
+      {
+        "profile_id": "lin",
+        "session": "470784f8",
+        "role": "assistant",
+        "content": "记住啦：我最喜欢的拼图叫山海。以后在新的会话里也可以问我。",
+        "provider": "memory",
+        "created_at": "2026-12-16T19:02:10.605694+00:00",
+        "sources": [
+          {
+            "content": "我最喜欢的拼图叫山海。",
+            "session": "470784f8"
+          }
+        ]
+      }
+    ]
+  },
+  "fresh_process": {
+    "method": "停止网页服务后，独立 Python 进程通过 FastAPI TestClient 重新打开浏览器使用的 SQLite，另开会话并实际调用模型。",
+    "result": {
+      "profile": {
+        "id": "lin",
+        "name": "林阿姨",
+        "style": "温和简短，用一两句话给出一个建议，不列清单。",
+        "interests": [
+          "拼图"
+        ],
+        "family_background": ""
+      },
+      "session": "54405f15",
+      "process": 14374,
+      "model": "doubao-seed-evolving",
+      "source": "470784f8",
+      "reply": "林阿姨您好，我是陪爸妈AI。我记得您最喜欢的拼图叫《山海》；今晚可以花十分钟，从《山海》里找出几块边缘碎片拼一拼，轻松过过瘾。"
+    },
+    "transcript": [
+      {
+        "profile_id": "lin",
+        "session": "54405f15",
+        "role": "user",
+        "content": "你记得我最喜欢的那幅作品叫什么吗？结合我的兴趣，今晚有十分钟可以做点什么？",
+        "provider": "openai",
+        "created_at": "2026-12-16T20:02:02.099065+00:00",
+        "sources": []
+      },
+      {
+        "profile_id": "lin",
+        "session": "54405f15",
+        "role": "assistant",
+        "content": "林阿姨您好，我是陪爸妈AI。我记得您最喜欢的拼图叫《山海》；今晚可以花十分钟，从《山海》里找出几块边缘碎片拼一拼，轻松过过瘾。",
+        "provider": "openai",
+        "created_at": "2026-12-16T20:02:02.100770+00:00",
+        "sources": [
+          {
+            "content": "我最喜欢的拼图叫山海。",
+            "session": "470784f8"
+          }
+        ]
+      }
+    ]
+  }
+}

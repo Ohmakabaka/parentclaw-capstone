@@ -1,12 +1,12 @@
 {
   "T11": {
-    "status": "DEFERRED_USER",
-    "actual": "用户要求暂时不接微信；二维码已生成但未登录，未进行微信双向收发。",
-    "evidence": "tests/evidence/weixin_status.json"
+    "status": "PASS",
+    "actual": "扫码后在真实微信发送云杉517，模型答云舟。插件记录双向收发，用户确认手机收到。",
+    "evidence": "tests/evidence/stage5_weixin_2026-12-17.json"
   },
   "T12": {
-    "status": "DEFERRED_USER",
-    "actual": "用户要求暂时不接微信；无已登录账号，未执行微信重启重连。",
-    "evidence": "tests/evidence/weixin_status.json"
+    "status": "PASS",
+    "actual": "网关停止后重启，原账号免扫码恢复。微信保存海棠618，青禾619追问答对。插件记录与手机确认一致。",
+    "evidence": "tests/evidence/stage5_weixin_2026-12-17.json"
   }
 }

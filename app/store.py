@@ -73,10 +73,15 @@ class Store:
     def messages(self,sid):
         with self.connect() as db:
             rows=[dict(r) for r in db.execute('SELECT * FROM messages WHERE session_id=? ORDER BY rowid',(sid,))]
-        for r in rows: r['sources']=json.loads(r['sources'])
+        for r in rows:
+            r['sources']=json.loads(r['sources'])
+            r['generic']=r['provider'].startswith('generic:')
+            r['provider']=r['provider'].removeprefix('generic:')
         return rows
 
-    def add_message(self,sid,role,content,provider,sources=None):
+    def add_message(self,sid,role,content,provider,sources=None,*,generic=False):
+        # Tag comparison turns without migrating existing SQLite files.
+        if generic: provider='generic:'+provider
         result={'id':uid(),'session_id':sid,'role':role,'content':content,'sources':sources or [],'provider':provider,'created_at':now()}
         with self.connect() as db:
             db.execute('INSERT INTO messages VALUES(?,?,?,?,?,?,?)',(result['id'],sid,role,content,json.dumps(result['sources'],ensure_ascii=False),provider,result['created_at']))

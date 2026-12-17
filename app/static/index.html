@@ -5,31 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
   <title>陪爸妈 · ParentClaw</title>
-  <link rel="stylesheet" href="/static/styles.css">
-  <script src="/static/app.js" defer></script>
+  <link rel="stylesheet" href="/static/styles.css?v=8">
+  <script src="/static/app.js?v=8" defer></script>
 </head>
 <body>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form" class="form-panel">
+      <div class="section-heading"><h2 id="settings-title">模型设置</h2><button id="settings-close" class="button secondary" type="button">关闭</button></div>
+      <label class="toggle"><input type="checkbox" id="online">使用在线 AI</label>
+      <div id="online-fields">
+        <label for="endpoint">服务地址 <span>API Endpoint</span></label>
+        <input type="url" id="endpoint" placeholder="https://example.com/v1" required autocomplete="off" spellcheck="false">
+        <label for="model-name">模型名称 <span>Model</span></label>
+        <input id="model-name" required placeholder="服务商提供的模型 ID" autocomplete="off" spellcheck="false">
+        <label for="api-key">密钥 <span>API Key</span></label>
+        <input type="password" id="api-key" autocomplete="new-password" spellcheck="false">
+        <p class="field-hint" id="key-hint"></p>
+      </div>
+      <p id="settings-note" class="field-hint"></p>
+      <p id="settings-result" role="alert"></p>
+      <button class="button primary" id="settings-save">验证并保存</button>
+    </form>
+  </dialog>
   <div class="app-shell">
     <aside class="sidebar" aria-label="主导航">
-      <a class="brand" href="/" aria-label="陪爸妈首页">
+      <a class="brand" href="#view-chat" data-open-view="chat" aria-label="陪爸妈首页">
         <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 31V19m0 5c-8 0-12-5-12-12 8 0 12 4 12 12Zm0-5c0-8 5-12 12-12 0 8-4 12-12 12Z" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span><strong>陪爸妈</strong><small>PARENTCLAW</small></span>
       </a>
-      <p class="sidebar-caption">把关心，放进每一天</p>
+      <p class="sidebar-caption">家人的日常聊天助手</p>
       <div class="nav-label">我的家人 <span class="fiction-label">虚构档案</span></div>
       <div id="profiles-list" class="profile-list" aria-label="选择家庭档案"></div>
       <div class="nav-label workspace-label">陪伴空间</div>
       <nav class="main-nav">
-        <button class="nav-button active" data-view="chat" aria-current="page"><span aria-hidden="true">◌</span> 日常聊天</button>
-        <button class="nav-button" data-view="profile"><span aria-hidden="true">▤</span> 家庭档案</button>
-        <button class="nav-button" data-view="memories"><span aria-hidden="true">♡</span> 长期记忆 <span id="nav-memory-count" class="count-badge">0</span></button>
+        <button class="nav-button active" data-view="chat" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H5l1-3a8 8 0 1 1 14-5ZM9 10h6M9 13h3"/></svg> 日常聊天</button>
+        <button class="nav-button" data-view="profile"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0M7 18c1-5 9-5 10 0"/></svg> 家庭档案</button>
+        <button class="nav-button" data-view="memories"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 4 13C-2 6 7 0 12 7c5-7 14-1 8 6Z"/></svg> 长期记忆 <span id="nav-memory-count" class="count-badge">0</span></button>
       </nav>
-      <div class="sidebar-bottom"><span class="local-dot"></span><span>本地陪伴空间<small>由家人配置 · 记忆由你管理</small></span></div>
+      <button id="settings-open" class="nav-button" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>模型设置
+      </button>
     </aside>
 
     <main class="main-content">
       <header class="page-header">
-        <div><div class="eyebrow">A LITTLE CLOSER, EVERY DAY</div><h1 id="page-title">陪伴，从记得开始。</h1><p id="page-subtitle">聊聊生活的小事，也记住值得留下的心意。</p></div>
+        <div><h1 id="page-title">日常聊天</h1><p id="page-subtitle">聊聊近况，或记下一件小事。</p></div>
         <div class="runtime-info"><span id="provider-badge" class="status-pill">正在连接</span><span id="weixin-badge" class="channel-status">网页聊天</span></div>
       </header>
       <div id="global-error" class="alert hidden" role="alert"></div>
@@ -38,33 +58,75 @@
       <section id="view-chat" class="view chat-layout" aria-label="日常聊天">
         <article class="chat-card">
           <div class="chat-header"><div class="chat-person"><span id="chat-avatar" class="avatar large">林</span><div><h2 id="chat-name">加载中</h2><p id="chat-interests">为家人准备的聊天空间</p></div></div><button id="new-session" class="button secondary" data-testid="new-session">＋ 新会话</button></div>
-          <div class="session-bar"><span><span class="small-dot"></span><span id="session-label">正在准备会话</span></span><label class="generic-toggle"><input id="generic-mode" type="checkbox"> 通用回复对照</label></div>
+          <div class="session-bar"><span><span class="small-dot"></span><span id="session-label" role="status">正在准备会话</span></span><label class="generic-toggle"><input id="generic-mode" type="checkbox"> 仅这次用通用回复</label></div>
           <div id="chat-messages" class="chat-messages" aria-label="聊天记录" aria-live="polite"></div>
           <div class="composer-area">
-            <div class="quick-prompts" aria-label="试着聊聊"><button data-prompt="我今天有一小段空闲时间，你有什么建议？">聊聊空闲时间</button><button data-prompt="请记住：我给新种的盆栽取名叫小绿。">记住一件小事</button><button data-prompt="我给新种的盆栽取了什么名字？">问问记住的事</button></div>
+            <div class="quick-prompts" aria-label="试着聊聊"><button data-prompt="我今天有一小段空闲时间，你有什么建议？">找点事做</button><button data-prompt="请记住：">记一件事</button><button data-prompt="你记得我请你保存了哪些事吗？">问问记忆</button></div>
             <form id="chat-form" class="composer"><label class="sr-only" for="message-input">发送消息</label><textarea id="message-input" name="message" rows="2" maxlength="4000" placeholder="想说什么，都可以慢慢聊…" required data-testid="message-input"></textarea><button id="send-message" type="submit" class="send-button" aria-label="发送消息" data-testid="send-message">发送 <span aria-hidden="true">↑</span></button></form>
-            <p class="composer-note">Enter 发送 · Shift + Enter 换行 <span>说“请记住：…”可保存长期信息</span></p>
+            <p class="composer-note"><span>点「记一件事」可保存到长期记忆</span><span>Enter 发送 · Shift + Enter 换行</span></p>
           </div>
         </article>
         <aside class="context-panel">
-          <section class="context-card profile-preview"><div class="section-kicker">这份陪伴，属于</div><h2 id="preview-name">—</h2><div id="preview-interests" class="interest-tags"></div><p id="preview-style" class="preview-style"></p><div class="soft-divider"></div><div class="small-label">家里的小背景</div><p id="preview-background" class="preview-background"></p><button class="text-button" data-open-view="profile">调整家庭档案 <span aria-hidden="true">↗</span></button></section>
-          <section class="context-card memory-preview"><div class="section-heading"><h2>记在心里的事</h2><span id="memory-count" class="count-badge">0</span></div><p class="section-description">换个会话，这些信息依然在。</p><div id="memory-preview-list" class="memory-list compact"></div><button class="text-button" data-open-view="memories">查看与管理记忆 <span aria-hidden="true">↗</span></button></section>
-          <p class="gentle-note"><span aria-hidden="true">✧</span> 不急着回答所有问题，<br>先陪你把今天聊一聊。</p>
+          <section class="context-card profile-preview"><div class="section-kicker">当前档案</div><h2 id="preview-name">—</h2><div id="preview-interests" class="interest-tags"></div><p id="preview-style" class="preview-style"></p><details id="background-label"><summary>查看家庭背景</summary><p id="preview-background" class="preview-background"></p></details><button class="text-button" data-open-view="profile">调整家庭档案 <span aria-hidden="true">↗</span></button></section>
+          <section class="context-card memory-preview"><div class="section-heading"><h2>长期记忆</h2><span id="memory-count" class="count-badge">0</span></div><p class="section-description">换个会话，这些信息依然在。</p><div id="memory-preview-list" class="memory-list compact"></div><button class="text-button" data-open-view="memories">管理记忆 <span aria-hidden="true">↗</span></button></section>
         </aside>
       </section>
 
       <section id="view-profile" class="view hidden" aria-label="家庭档案配置">
-        <div class="form-layout"><article class="panel form-panel"><div class="panel-heading"><div class="section-kicker">FAMILY PROFILE</div><h2>让聊天更懂家里的人</h2><p>由子女帮助填写，也可以随时一起调整。</p></div><form id="profile-form">
-          <label for="profile-name">怎么称呼您</label><input id="profile-name" name="name" maxlength="40" required placeholder="例如：林阿姨">
-          <label for="profile-style">喜欢怎样的聊天方式</label><textarea id="profile-style" name="style" rows="3" maxlength="500" required placeholder="例如：温和简短，最多三句话"></textarea><p class="field-hint">语气、长度和表达习惯，都可以告诉陪爸妈。</p>
-          <label for="profile-interests">平时喜欢做什么</label><input id="profile-interests" name="interests" maxlength="500" required placeholder="例如：园艺、做饭"><p class="field-hint">多个兴趣用顿号或逗号分开。</p>
-          <label for="profile-background">家庭背景</label><textarea id="profile-background" name="family_background" rows="5" maxlength="2000" required placeholder="告诉陪爸妈一些家庭成员和日常安排"></textarea>
-          <div class="form-footer"><span id="profile-save-status" role="status">修改后记得保存</span><button class="button primary" id="save-profile" type="submit" data-testid="save-profile">保存家庭档案</button></div>
-        </form></article><aside class="form-aside"><span class="aside-illustration" aria-hidden="true">♡</span><h3>熟悉的称呼，<br>贴心的回应。</h3><p>档案会影响聊天的语气和建议。保存后，新消息就会使用这份配置。</p><div class="tip-box"><strong>本次使用虚构家庭资料</strong><p>三组资料和长期记忆分别保存，切换家人时不会混在一起。</p></div><button class="text-button" data-open-view="chat">保存后，去聊一聊 →</button></aside></div>
+        <form id="profile-form" class="panel form-panel">
+          <div class="profile-basics">
+            <div>
+              <label for="profile-name">怎么称呼您？</label>
+              <input id="profile-name" name="name" maxlength="60" required placeholder="例如林阿姨">
+            </div>
+            <div>
+              <label for="profile-interests">平时喜欢做什么？</label>
+              <input id="profile-interests" name="interests" required aria-describedby="interest-hint" placeholder="例如园艺、做饭">
+              <p class="field-hint" id="interest-hint">多个兴趣可以用顿号或逗号隔开。</p>
+            </div>
+          </div>
+          <div>
+            <label for="profile-style" id="style-label">希望我怎么回答？</label>
+            <div class="style-options" role="group" aria-labelledby="style-label">
+              <button type="button" data-style="温和简短，用一两句话给出一个建议，不列清单。">温和简短</button>
+              <button type="button" data-style="给出三条简短建议，用 1、2、3 分行编号，每条只说一件事。">三条建议</button>
+              <button type="button" data-style="像朋友一样自然聊天，回答后只追问一个简单的问题。">聊完问一句</button>
+            </div>
+            <textarea id="profile-style" name="style" rows="2" maxlength="600" required aria-describedby="style-hint" placeholder="例如少用专业词，分步骤讲"></textarea>
+            <p class="field-hint" id="style-hint">点选上面的说法，或直接改写这段话。</p>
+          </div>
+          <div>
+            <label for="profile-background">家庭背景 <span>选填</span></label>
+            <textarea id="profile-background" name="family_background" rows="3" maxlength="3000" aria-describedby="background-hint" placeholder="例如每周日和女儿视频聊天"></textarea>
+            <p class="field-hint" id="background-hint">在线聊天时，模型会收到档案内容。请勿填写住址、电话等隐私信息。</p>
+          </div>
+          <div class="form-footer">
+            <span id="profile-save-status" role="status"></span>
+            <button type="button" class="button secondary" id="undo-profile">撤销修改</button>
+            <button type="submit" class="button primary" id="save-profile" data-testid="save-profile">保存并去聊天</button>
+          </div>
+        </form>
       </section>
 
       <section id="view-memories" class="view hidden" aria-label="长期记忆管理">
-        <article class="panel memories-panel"><div class="panel-heading memory-page-heading"><div><div class="section-kicker">LITTLE THINGS THAT MATTER</div><h2><span id="memory-owner">家人</span>的长期记忆</h2><p>只留下你想记住的信息。可以修改，也可以移除。</p></div><button class="button secondary" data-open-view="chat">返回聊天</button></div><div id="memory-full-list" class="memory-list full"></div><p class="memory-explainer">每条记忆保留来源会话与更新时间。移除后不会再作为长期记忆使用；原会话的聊天记录仍保留。</p></article>
+        <article class="panel memories-panel">
+          <div class="panel-heading memory-page-heading">
+            <div><h2><span id="memory-owner">家人</span>的长期记忆</h2>
+              <p>只保存您明确写下的事。在线聊天时，模型会收到这个档案的有效记忆。</p>
+            </div>
+            <button class="button secondary" data-open-view="chat">返回聊天</button>
+          </div>
+          <form id="memory-form" class="memory-editor">
+            <label for="memory-input">想让我记住什么？</label>
+            <textarea id="memory-input" rows="2" maxlength="2000" required placeholder="例如，我每周四下午去学陶艺。"></textarea>
+            <div class="memory-actions">
+              <span>每次写一件事，也会保留在当前聊天记录里。</span>
+              <button type="submit" class="button primary">保存记忆</button>
+            </div>
+          </form>
+          <div id="memory-full-list" class="memory-list full"></div>
+          <p class="memory-explainer">修改或移除后，下一条回复就会使用更新后的记忆。原来的聊天记录仍然保留。</p>
+        </article>
       </section>
       <footer class="page-footer"><span>ParentClaw · CP191 nano capstone</span><span>虚构家庭演示 · AI 日常聊天助手</span></footer>
     </main>

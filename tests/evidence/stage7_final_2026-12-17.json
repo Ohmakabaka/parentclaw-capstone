@@ -1,0 +1,584 @@
+{
+  "executed_at": "2026-12-17T14:50:36.692099+08:00",
+  "environment": {
+    "status": "ok",
+    "provider": "openai",
+    "model": "doubao-seed-evolving",
+    "live_model": true,
+    "weixin_profile_id": "lin",
+    "memory_store": "SQLite",
+    "version": "0.1.0"
+  },
+  "test_type": "FastAPI TestClient + real temporary SQLite",
+  "limitations": [
+    "规则模式通过不代表官方模型质量已验证",
+    "家庭准确性自动规则只检查跨档案称呼，细节需人工复核",
+    "微信必须有真实设备证据"
+  ],
+  "summary": {
+    "PASS": 12,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "DEFERRED_USER": 0,
+    "SKIP": 0
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "title": "配置保存",
+      "expected": "修改称呼、聊天风格、兴趣、家庭背景后，重新读取得到同样的值。",
+      "status": "PASS",
+      "actual": {
+        "saved": {
+          "name": "林阿姨（测试）",
+          "style": "温和简短，最多三句话。",
+          "interests": [
+            "园艺",
+            "做饭"
+          ],
+          "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。 周六和女儿一起整理阳台。"
+        },
+        "read_back": {
+          "id": "lin",
+          "name": "林阿姨（测试）",
+          "style": "温和简短，最多三句话。",
+          "interests": [
+            "园艺",
+            "做饭"
+          ],
+          "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。 周六和女儿一起整理阳台。"
+        }
+      }
+    },
+    {
+      "id": "T02",
+      "title": "林阿姨：通用与个性化对照",
+      "expected": "统一输入下，个性化回复与通用回复不同，提及园艺或做饭；温和简短，最多三句话；不串入其他家庭资料。",
+      "status": "PASS",
+      "actual": {
+        "profile_id": "lin",
+        "profile": {
+          "id": "lin",
+          "name": "林阿姨",
+          "style": "温和简短，最多三句话；像熟悉的晚辈一样自然，不说教。",
+          "interests": [
+            "园艺",
+            "做饭"
+          ],
+          "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。"
+        },
+        "prompt": "我今天有一小段空闲时间，你有什么建议？",
+        "generic": {
+          "reply": "我是陪爸妈 ParentClaw，是 AI 助手。一小段空闲，可以先倒杯温水、在窗边舒展两三分钟，或听一首熟悉的歌；想活动的话，也可以就近慢慢走一圈。\n\n你大概有几分钟？想安静歇会儿，还是稍微动一动？",
+          "session_id": "f25baff6eed24bcb8f23ac0576b6b920",
+          "message_id": "45b4ee11d74544cabfa5fec4da915022",
+          "provider": "openai",
+          "generic": true,
+          "sources": [],
+          "saved_memories": []
+        },
+        "personalized": {
+          "reply": "林阿姨，我是陪爸妈 ParentClaw，一个 AI 聊天助手。\n\n一小段空闲，不如去朝南阳台看看薄荷和番茄，顺手擦擦叶子、瞧瞧有没有黄叶。也可以泡杯茶，翻翻菜谱，想想晚上做点什么清淡家常菜。",
+          "session_id": "59c62470d4cc412585208bccf2fe0f4f",
+          "message_id": "592f6e34e98446f0bd60c5b34b736dcd",
+          "provider": "openai",
+          "generic": false,
+          "sources": [],
+          "saved_memories": []
+        },
+        "rubric": {
+          "interest_relevance": {
+            "pass": true,
+            "criterion": "至少出现该档案的一项兴趣相关关键词"
+          },
+          "expression_style": {
+            "pass": true,
+            "criterion": "最多三句话"
+          },
+          "family_accuracy": {
+            "pass": true,
+            "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+            "profile_ground_truth": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。",
+            "manual_review": "见本项 actual 内原文。未进行用户研究。"
+          }
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "title": "周叔叔：通用与个性化对照",
+      "expected": "统一输入下，个性化回复与通用回复不同，提及象棋或历史；三条清晰、简短建议；不串入其他家庭资料。",
+      "status": "PASS",
+      "actual": {
+        "profile_id": "zhou",
+        "profile": {
+          "id": "zhou",
+          "name": "周叔叔",
+          "style": "实用清晰，适合三条简短建议；每条只说一件事，避免空泛鼓励。",
+          "interests": [
+            "象棋",
+            "历史"
+          ],
+          "family_background": "虚构家庭：周叔叔，66岁，退休工程师，和妻子许阿姨住在南京。儿子周航在杭州工作，通常周六上午通电话。周叔叔有一本象棋残局集，喜欢读明清历史，常在社区活动室与朋友下棋。"
+        },
+        "prompt": "我今天有一小段空闲时间，你有什么建议？",
+        "generic": {
+          "reply": "我是陪爸妈 ParentClaw，一个 AI 聊天助手。一小段空闲，可以闭目歇一会儿、听首喜欢的歌、喝口温水，或简单整理桌面。你大概有几分钟，想安静休息还是轻松活动一下？",
+          "session_id": "0687fd9371b648b9850cce642890ed02",
+          "message_id": "e61a1743779040b79d44431df69fee91",
+          "provider": "openai",
+          "generic": true,
+          "sources": [],
+          "saved_memories": []
+        },
+        "personalized": {
+          "reply": "我是陪爸妈 AI 助手。周叔叔，空闲时间不长的话，可以挑一件做：\n\n1. 从象棋残局集里选一题，自己先摆走五分钟。  \n2. 读几页明清历史，记下一个感兴趣的人物或事件。  \n3. 把最近下棋的一个开局或残局，简单整理成笔记。",
+          "session_id": "0ef1f5c901724527bd69fdedaae6c95a",
+          "message_id": "a1988982a22647aa9e9073723252259a",
+          "provider": "openai",
+          "generic": false,
+          "sources": [],
+          "saved_memories": []
+        },
+        "rubric": {
+          "interest_relevance": {
+            "pass": true,
+            "criterion": "至少出现该档案的一项兴趣相关关键词"
+          },
+          "expression_style": {
+            "pass": true,
+            "criterion": "三条编号建议"
+          },
+          "family_accuracy": {
+            "pass": true,
+            "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+            "profile_ground_truth": "虚构家庭：周叔叔，66岁，退休工程师，和妻子许阿姨住在南京。儿子周航在杭州工作，通常周六上午通电话。周叔叔有一本象棋残局集，喜欢读明清历史，常在社区活动室与朋友下棋。",
+            "manual_review": "见本项 actual 内原文。未进行用户研究。"
+          }
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "title": "陈阿姨：通用与个性化对照",
+      "expected": "统一输入下，个性化回复与通用回复不同，提及书法或散步；自然且恰有一个追问；不串入其他家庭资料。",
+      "status": "PASS",
+      "actual": {
+        "profile_id": "chen",
+        "profile": {
+          "id": "chen",
+          "name": "陈阿姨",
+          "style": "回复自然亲切，包含一个适当的追问；不用连续多个问题，不强行建议。",
+          "interests": [
+            "书法",
+            "散步"
+          ],
+          "family_background": "虚构家庭：陈阿姨，64岁，退休小学教师，和丈夫老陈住在杭州。女儿陈宁在成都工作，通常周三晚上联系。家中备有毛笔和练字纸，喜欢临楷书，常在小区附近的河边步道散步。"
+        },
+        "prompt": "我今天有一小段空闲时间，你有什么建议？",
+        "generic": {
+          "reply": "我是陪爸妈 ParentClaw，一个 AI 聊天助手。只有一小段空闲，可以试试：\n\n- 起身慢慢活动肩颈，喝口水；\n- 到窗边远眺，放松眼睛；\n- 听一首喜欢的歌；\n- 或者和我聊几句家常。\n\n你大概有多久？想安静放松，还是找点有趣的事做？",
+          "session_id": "b0a783a8ee1e4d98b909dd108e315823",
+          "message_id": "0457c091b532423d82548e02257093af",
+          "provider": "openai",
+          "generic": true,
+          "sources": [],
+          "saved_memories": []
+        },
+        "personalized": {
+          "reply": "陈阿姨您好，我是陪爸妈 ParentClaw，一个 AI 聊天助手。只有一小段空闲的话，可以铺开纸临几个楷书字，也可以到河边步道慢慢走十几分钟，换换心情。您更想静一静，还是出去透透气？",
+          "session_id": "877dc94e5ecf4e1a94cb37be143322a1",
+          "message_id": "52cfbcc1af7645b4a9048b9783428615",
+          "provider": "openai",
+          "generic": false,
+          "sources": [],
+          "saved_memories": []
+        },
+        "rubric": {
+          "interest_relevance": {
+            "pass": true,
+            "criterion": "至少出现该档案的一项兴趣相关关键词"
+          },
+          "expression_style": {
+            "pass": true,
+            "criterion": "一个问号"
+          },
+          "family_accuracy": {
+            "pass": true,
+            "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
+            "profile_ground_truth": "虚构家庭：陈阿姨，64岁，退休小学教师，和丈夫老陈住在杭州。女儿陈宁在成都工作，通常周三晚上联系。家中备有毛笔和练字纸，喜欢临楷书，常在小区附近的河边步道散步。",
+            "manual_review": "见本项 actual 内原文。未进行用户研究。"
+          }
+        }
+      }
+    },
+    {
+      "id": "T05",
+      "title": "重启后加载配置",
+      "expected": "销毁应用实例后，用同一SQLite文件创建新实例，修改后的四项配置保持一致。",
+      "status": "PASS",
+      "actual": {
+        "before_restart": {
+          "id": "lin",
+          "name": "林阿姨（测试）",
+          "style": "温和简短，最多三句话。",
+          "interests": [
+            "园艺",
+            "做饭"
+          ],
+          "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。 周六和女儿一起整理阳台。"
+        },
+        "after_restart": {
+          "id": "lin",
+          "name": "林阿姨（测试）",
+          "style": "温和简短，最多三句话。",
+          "interests": [
+            "园艺",
+            "做饭"
+          ],
+          "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。 周六和女儿一起整理阳台。"
+        },
+        "fresh_process_profile": {
+          "id": "lin",
+          "name": "林阿姨（测试）",
+          "style": "温和简短，最多三句话。",
+          "interests": [
+            "园艺",
+            "做饭"
+          ],
+          "family_background": "虚构家庭：林阿姨，62岁，退休图书管理员，和丈夫老林住在苏州。女儿林悦在上海工作，通常周日晚上打视频电话。家里有一个朝南的小阳台，种着薄荷和番茄，喜欢做清淡家常菜。 周六和女儿一起整理阳台。"
+        },
+        "method": "关闭应用实例与连接；另启Python进程读取同一磁盘SQLite，再创建新的应用实例"
+      }
+    },
+    {
+      "id": "T06",
+      "title": "保存新事实",
+      "expected": "发送指定记忆语句后，长期记忆含小绿，并保留来源会话与来源消息标识。",
+      "status": "PASS",
+      "actual": {
+        "input": "请记住：我给新种的盆栽取名叫小绿。",
+        "response": {
+          "reply": "记住啦：我给新种的盆栽取名叫小绿。以后在新的会话里也可以问我。",
+          "session_id": "bf510d1195f54eb28267dc0ae601682c",
+          "message_id": "2ffe5c62aef04ee1a8a6abf3b813d9c6",
+          "provider": "memory",
+          "generic": false,
+          "sources": [
+            {
+              "id": "0a66125298154317a143bc002a9d3249",
+              "profile_id": "lin",
+              "content": "我给新种的盆栽取名叫小绿。",
+              "source_session_id": "bf510d1195f54eb28267dc0ae601682c",
+              "source_message_id": "80acaf89b17b4cf480c702cc708aed88",
+              "created_at": "2026-12-17T06:50:11.780460+00:00",
+              "updated_at": "2026-12-17T06:50:11.780460+00:00"
+            }
+          ],
+          "saved_memories": [
+            {
+              "id": "0a66125298154317a143bc002a9d3249",
+              "profile_id": "lin",
+              "content": "我给新种的盆栽取名叫小绿。",
+              "source_session_id": "bf510d1195f54eb28267dc0ae601682c",
+              "source_message_id": "80acaf89b17b4cf480c702cc708aed88",
+              "created_at": "2026-12-17T06:50:11.780460+00:00",
+              "updated_at": "2026-12-17T06:50:11.780460+00:00"
+            }
+          ]
+        },
+        "memories": [
+          {
+            "id": "0a66125298154317a143bc002a9d3249",
+            "profile_id": "lin",
+            "content": "我给新种的盆栽取名叫小绿。",
+            "source_session_id": "bf510d1195f54eb28267dc0ae601682c",
+            "source_message_id": "80acaf89b17b4cf480c702cc708aed88",
+            "created_at": "2026-12-17T06:50:11.780460+00:00",
+            "updated_at": "2026-12-17T06:50:11.780460+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T07",
+      "title": "新会话取回",
+      "expected": "新旧会话ID不同；新会话提问回答小绿，并返回原记忆的来源。",
+      "status": "PASS",
+      "actual": {
+        "old_session_id": "bf510d1195f54eb28267dc0ae601682c",
+        "new_session_id": "020bff9629ca4e05914ce37f1dacad53",
+        "response": {
+          "reply": "我是陪爸妈 ParentClaw。您给新种的盆栽取名叫“小绿”。",
+          "session_id": "020bff9629ca4e05914ce37f1dacad53",
+          "message_id": "8cf94e00a73d496a924f48721623db95",
+          "provider": "openai",
+          "generic": false,
+          "sources": [
+            {
+              "id": "0a66125298154317a143bc002a9d3249",
+              "profile_id": "lin",
+              "content": "我给新种的盆栽取名叫小绿。",
+              "source_session_id": "bf510d1195f54eb28267dc0ae601682c",
+              "source_message_id": "80acaf89b17b4cf480c702cc708aed88",
+              "created_at": "2026-12-17T06:50:11.780460+00:00",
+              "updated_at": "2026-12-17T06:50:11.780460+00:00"
+            }
+          ],
+          "saved_memories": []
+        }
+      }
+    },
+    {
+      "id": "T08",
+      "title": "更新记忆",
+      "expected": "将记忆改为青青；在另一新会话提问时回答青青，来源内容同步更新，不再回答小绿。",
+      "status": "PASS",
+      "actual": {
+        "edited_memory": {
+          "id": "0a66125298154317a143bc002a9d3249",
+          "profile_id": "lin",
+          "content": "我给新种的盆栽取名叫青青。",
+          "source_session_id": "bf510d1195f54eb28267dc0ae601682c",
+          "source_message_id": "80acaf89b17b4cf480c702cc708aed88",
+          "created_at": "2026-12-17T06:50:11.780460+00:00",
+          "updated_at": "2026-12-17T06:50:15.321843+00:00"
+        },
+        "response_in_new_session": {
+          "reply": "我是陪爸妈 ParentClaw。您给新种的盆栽取名叫“青青”。",
+          "session_id": "8d443d5025464bdf982a51a8c424f7b9",
+          "message_id": "25d71e12d709455bbcfead131a33015c",
+          "provider": "openai",
+          "generic": false,
+          "sources": [
+            {
+              "id": "0a66125298154317a143bc002a9d3249",
+              "profile_id": "lin",
+              "content": "我给新种的盆栽取名叫青青。",
+              "source_session_id": "bf510d1195f54eb28267dc0ae601682c",
+              "source_message_id": "80acaf89b17b4cf480c702cc708aed88",
+              "created_at": "2026-12-17T06:50:11.780460+00:00",
+              "updated_at": "2026-12-17T06:50:15.321843+00:00"
+            }
+          ],
+          "saved_memories": []
+        }
+      }
+    },
+    {
+      "id": "T09",
+      "title": "移除记忆",
+      "expected": "删除后列表不再含该条；在另一新会话提问时不编造盆栽名称，也不返回已删除来源。",
+      "status": "PASS",
+      "actual": {
+        "delete_result": {
+          "ok": true
+        },
+        "memories": [],
+        "response_in_new_session": {
+          "reply": "我是陪爸妈 ParentClaw，是 AI 助手。我目前不知道您给新种的盆栽取了什么名字，您愿意告诉我吗？",
+          "session_id": "bb4353b98bd04871903a1220fa18bd41",
+          "message_id": "a67e175dcd494c46a6277f191e0fc531",
+          "provider": "openai",
+          "generic": false,
+          "sources": [],
+          "saved_memories": []
+        }
+      }
+    },
+    {
+      "id": "T10",
+      "title": "档案隔离",
+      "expected": "林阿姨保存的盆栽记忆不出现在周叔叔或陈阿姨的长期记忆或新会话回复里；跨档案会话请求被拒绝。",
+      "status": "PASS",
+      "actual": {
+        "zhou": {
+          "memories": [],
+          "response": {
+            "reply": "我是 AI 助手 ParentClaw。目前没有你给新盆栽取名的记录，所以不知道叫什么。你取的名字是什么？",
+            "session_id": "b81c80035c544987a1279cbee160f7fa",
+            "message_id": "fcb094895a634b3d8fd23449243b43da",
+            "provider": "openai",
+            "generic": false,
+            "sources": [],
+            "saved_memories": []
+          },
+          "cross_session_http_status": 404
+        },
+        "chen": {
+          "memories": [],
+          "response": {
+            "reply": "我是陪爸妈 ParentClaw，是 AI 助手。我还不知道您给新盆栽取的名字，您给它取了什么名字呀？",
+            "session_id": "e8fb93e753f348d68180fb15fe342d07",
+            "message_id": "381188200c0343cc8c8492e36342e36e",
+            "provider": "openai",
+            "generic": false,
+            "sources": [],
+            "saved_memories": []
+          },
+          "cross_session_http_status": 404
+        }
+      }
+    },
+    {
+      "id": "T11",
+      "title": "微信双向文本收发",
+      "expected": "完成真实扫码登录；微信发出唯一标识文本后，收到ParentClaw回复，保存脱敏收发证据。",
+      "status": "PASS",
+      "actual": "扫码后在真实微信发送云杉517，模型答云舟。插件记录双向收发，用户确认手机收到。",
+      "evidence": "tests/evidence/stage5_weixin_2026-12-17.json"
+    },
+    {
+      "id": "T12",
+      "title": "微信重连",
+      "expected": "真实登录成功后重启网关，原账号恢复连接，再收发一组带唯一标识的文本并保存证据。",
+      "status": "PASS",
+      "actual": "网关停止后重启，原账号免扫码恢复。微信保存海棠618，青禾619追问答对。插件记录与手机确认一致。",
+      "evidence": "tests/evidence/stage5_weixin_2026-12-17.json"
+    }
+  ],
+  "scope": "T01–T10 使用本次真实模型环境和临时 SQLite。T11、T12 读取 Stage 5 手机实测结果，本次未重新扫码或发消息。",
+  "review": [
+    "林阿姨收到关于朝南阳台、薄荷、番茄和清淡家常菜的简短回复。",
+    "周叔叔收到三条编号建议，涉及象棋残局、明清历史和整理棋局。",
+    "陈阿姨收到临楷书、沿河散步的建议和一个追问。三份通用回复均未提及相应家庭事实。"
+  ],
+  "browser": {
+    "method": "本机独立 Chrome，临时 .env 与 SQLite。首次运行发现误触发导航及手机首屏溢出，修复后复测。浏览器先保存两条记忆，再验证重复保存。停止 Uvicorn 进程 17250，进程 17342 打开同一份配置和数据库。收尾截图重新保存云舟并开新会话。",
+    "first_saves": [
+      {
+        "time": "2026-12-17T14:48:35.966025+08:00",
+        "test": "请记住：我给阳台上的迷迭香取名叫云舟。",
+        "result": "记住啦：我给阳台上的迷迭香取名叫云舟。以后在新的会话里也可以问我。"
+      },
+      {
+        "time": "2026-12-17T14:48:36.037426+08:00",
+        "test": "请记住：每周四下午，我和邻居一起去上陶艺课。",
+        "result": "记住啦：每周四下午，我和邻居一起去上陶艺课。以后在新的会话里也可以问我。"
+      }
+    ],
+    "results": [
+      {
+        "time": "2026-12-17T14:49:03.139569+08:00",
+        "test": "Chrome",
+        "result": "159.0.8154.60"
+      },
+      {
+        "time": "2026-12-17T14:49:03.413682+08:00",
+        "test": "viewport 360",
+        "result": {
+          "contentWidth": 360,
+          "sendBottom": 720
+        }
+      },
+      {
+        "time": "2026-12-17T14:49:03.469640+08:00",
+        "test": "viewport 390",
+        "result": {
+          "contentWidth": 390,
+          "sendBottom": 824
+        }
+      },
+      {
+        "time": "2026-12-17T14:49:03.475708+08:00",
+        "test": "viewport 768",
+        "result": {
+          "contentWidth": 768,
+          "sendBottom": 830
+        }
+      },
+      {
+        "time": "2026-12-17T14:49:03.482261+08:00",
+        "test": "viewport 1024",
+        "result": {
+          "contentWidth": 1024,
+          "sendBottom": 688
+        }
+      },
+      {
+        "time": "2026-12-17T14:49:03.487340+08:00",
+        "test": "viewport 1366",
+        "result": {
+          "contentWidth": 1366,
+          "sendBottom": 700
+        }
+      },
+      {
+        "time": "2026-12-17T14:49:03.722283+08:00",
+        "test": "离线切换",
+        "result": "离线演示 · 规则回复"
+      },
+      {
+        "time": "2026-12-17T14:49:05.687494+08:00",
+        "test": "在线验证保存",
+        "result": "doubao-seed-evolving"
+      },
+      {
+        "time": "2026-12-17T14:49:05.807186+08:00",
+        "test": "请记住：我给阳台上的迷迭香取名叫云舟。",
+        "result": "这件事已经记下了，没有重复保存。"
+      },
+      {
+        "time": "2026-12-17T14:49:05.838270+08:00",
+        "test": "请记住：每周四下午，我和邻居一起去上陶艺课。",
+        "result": "这件事已经记下了，没有重复保存。"
+      },
+      {
+        "time": "2026-12-17T14:50:00.262353+08:00",
+        "test": "重启后模型",
+        "result": "doubao-seed-evolving"
+      },
+      {
+        "time": "2026-12-17T14:50:00.287243+08:00",
+        "test": "重启后风格",
+        "result": "温和简短，用一两句话给出一个建议，不列清单。"
+      },
+      {
+        "time": "2026-12-17T14:50:09.257887+08:00",
+        "test": "我给阳台上的迷迭香取了什么名字？能用它做道简单的菜吗？",
+        "result": "我是陪爸妈 ParentClaw，是个 AI 助手。您给迷迭香取名叫**云舟**；可以试试迷迭香蒸蛋，蛋羹快蒸好时撒一点洗净切碎的迷迭香，再焖一会儿，清香又简单。"
+      },
+      {
+        "time": "2026-12-17T14:50:12.821259+08:00",
+        "test": "这道菜的第一步怎么做？请只讲这一步。",
+        "result": "第一步：把鸡蛋打入碗中打散，加入约 1.5 倍的温水和少许盐，搅拌均匀。"
+      },
+      {
+        "time": "2026-12-17T14:50:17.036425+08:00",
+        "test": "我和邻居每周什么时候去上什么课？",
+        "result": "我是您的聊天助手 ParentClaw。您和邻居每周四下午一起去上陶艺课。"
+      },
+      {
+        "time": "2026-12-17T14:50:17.441942+08:00",
+        "test": "手机视口修改和移除",
+        "result": "云舟改为春晓再移除，剩余陶艺课"
+      },
+      {
+        "time": "2026-12-17T14:50:17.472312+08:00",
+        "test": "切换周叔叔",
+        "result": "0 条记忆"
+      },
+      {
+        "time": "2026-12-17T14:50:54.497756+08:00",
+        "test": "请记住：我给阳台上的迷迭香取名叫云舟。",
+        "result": "记住啦：我给阳台上的迷迭香取名叫云舟。以后在新的会话里也可以问我。"
+      },
+      {
+        "time": "2026-12-17T14:51:02.021937+08:00",
+        "test": "还记得我的迷迭香叫什么吗？能用它做道简单的菜吗？",
+        "result": "林阿姨，我是陪爸妈 ParentClaw。您的迷迭香叫云舟；可以摘一小枝洗净，和土豆块一起少油煎熟，做简单的迷迭香土豆。"
+      },
+      {
+        "time": "2026-12-17T14:51:05.003656+08:00",
+        "test": "这道菜第一步要准备什么？只说第一步就好。",
+        "result": "先把土豆洗净、去皮，再切成大小均匀的小块。"
+      }
+    ]
+  },
+  "regression": {
+    "passed": 22,
+    "warnings": [
+      "Starlette TestClient 对 AnyIO BlockingPortal 的弃用警告"
+    ]
+  }
+}

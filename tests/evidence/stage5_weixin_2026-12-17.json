@@ -1,0 +1,121 @@
+{
+  "checked_at": "2026-12-17T14:40:20.602532+08:00",
+  "versions": {
+    "node": "26.13.1",
+    "openclaw": "2026.11.3",
+    "openclaw-weixin": "2.4.10",
+    "model": "doubao-seed-evolving"
+  },
+  "scope": "真实微信一对一文本，单账号绑定临时林阿姨档案。run 期间复用同一 ParentClaw 临时 SQLite。仅存测试文本与脱敏时间，不含登录材料。",
+  "preflight": {
+    "config_validate": "PASS",
+    "gateway_http_only": [
+      {
+        "at": "2026-12-17T14:33:36.997465+08:00",
+        "question": "请记住：我给阳台上的迷迭香取名叫云舟。",
+        "answer": "记住啦：我给阳台上的迷迭香取名叫云舟。以后在新的会话里也可以问我。"
+      },
+      {
+        "at": "2026-12-17T14:33:37.105113+08:00",
+        "question": "新会话",
+        "answer": "已经开启新的会话，保存的长期记忆仍然可用。"
+      },
+      {
+        "at": "2026-12-17T14:33:59.046050+08:00",
+        "question": "我给阳台上的迷迭香取了什么名字？用我的兴趣给一个建议。",
+        "answer": "林阿姨，我是陪爸妈 AI 助手。您给迷迭香取名叫“云舟”。结合您喜欢园艺和做饭，可以把它放在阳台通风、光照好的地方，做菜时少量摘叶提香。"
+      }
+    ],
+    "initial_issue": "首轮网关请求带本机运行信息，污染临时记忆并进入后续模型上下文。时间前缀令新会话未生效。修复后改用全新测试库。"
+  },
+  "login": {
+    "cli_exit": 0,
+    "user_confirmed_scan": true,
+    "before": {
+      "at": "2026-12-17T14:34:52.268647+08:00",
+      "accounts": 1,
+      "state": [
+        {
+          "lastStartAt": 1797489273588,
+          "lastEventAt": 1797489291910,
+          "lastInboundAt": null,
+          "lastOutboundAt": null,
+          "enabled": true,
+          "configured": true,
+          "running": true
+        }
+      ]
+    },
+    "after": {
+      "at": "2026-12-17T14:36:13.799791+08:00",
+      "accounts": 1,
+      "state": [
+        {
+          "lastStartAt": 1797489370289,
+          "lastEventAt": 1797489370289,
+          "lastInboundAt": null,
+          "lastOutboundAt": null,
+          "enabled": true,
+          "configured": true,
+          "running": true
+        }
+      ]
+    },
+    "same_account_index": true,
+    "second_qr_needed": false
+  },
+  "gateway": {
+    "first_start": "2026-12-17T14:31:05.898+08:00",
+    "stop_signal": "2026-12-17T14:35:56.955+08:00",
+    "second_start": "2026-12-17T14:36:09.963+08:00",
+    "final_stop_signal": "2026-12-17T14:39:54.156+08:00"
+  },
+  "notes": "收发时间来自插件 inbound 与 outbound: text sent 事件，消息原文来自 ParentClaw 测试库。CLI 的 lastOutboundAt 为空，另以手机端确认核对实际送达。扫码后热重载有配置后处理警告和一次轮询中断，后续通道运行。",
+  "T11": {
+    "received": "2026-12-17T14:35:31.534+08:00",
+    "sent": "2026-12-17T14:35:36.304+08:00",
+    "question": "测试云杉517：我给阳台上的迷迭香取了什么名字？",
+    "answer": "您给阳台上的迷迭香取名叫“云舟”。",
+    "provider": "openai",
+    "session": "bfa8ac23",
+    "phone_confirmation": "用户确认收到回复，提到了云舟。"
+  },
+  "T12": {
+    "save": {
+      "received": "2026-12-17T14:39:12.708+08:00",
+      "sent": "2026-12-17T14:39:14.918+08:00",
+      "question": "请记住：我给小番茄取名叫海棠618。",
+      "answer": "记住啦：我给小番茄取名叫海棠618。以后在新的会话里也可以问我。",
+      "provider": "memory",
+      "session": "bfa8ac23"
+    },
+    "recall": {
+      "received": "2026-12-17T14:39:24.488+08:00",
+      "sent": "2026-12-17T14:39:27.483+08:00",
+      "question": "重连测试青禾619：我的小番茄叫什么？",
+      "answer": "您的小番茄叫“海棠618”。",
+      "provider": "openai",
+      "session": "bfa8ac23"
+    },
+    "phone_confirmation": "用户确认收到保存回执，第二条答对海棠618。"
+  },
+  "browser": {
+    "method": "浏览器打开另一端口的 ParentClaw，使用同一个临时 SQLite。长期记忆页显示两条记录，展开海棠618的来源，再从独立网页会话提问。其他两档案在数据库中均无记忆。",
+    "session": "40e327ed",
+    "at": "2026-12-17T06:39:36.789200+00:00",
+    "question": "你记得我给小番茄和迷迭香分别取了什么名字吗？",
+    "answer": "林阿姨，我是陪爸妈 ParentClaw。记得：小番茄叫**海棠618**，迷迭香叫**云舟**。",
+    "sources": [
+      {
+        "content": "我给阳台上的迷迭香取名叫云舟。",
+        "session": "ba5bda3d",
+        "message": "2529a486"
+      },
+      {
+        "content": "我给小番茄取名叫海棠618。",
+        "session": "bfa8ac23",
+        "message": "89be4057"
+      }
+    ]
+  }
+}

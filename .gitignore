@@ -13,3 +13,8 @@ __pycache__/
 *.log
 node_modules/
 recording-frames/
+
+# Local video render caches and account-specific setup screenshots
+demo_assets/final_video*/work/
+demo_assets/final_video_v3/google_*.png
+demo_assets/final_video_v3/audio_trials/

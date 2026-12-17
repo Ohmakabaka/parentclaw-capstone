@@ -1,108 +1,92 @@
-# ParentClaw · 陪爸妈
+# 陪爸妈 · ParentClaw
 
-CP191 nano capstone 的本地原型：子女配置虚构家庭档案，父母在中文聊天界面获得个性化回应，并自行决定保存、修改或移除长期记忆。
+**CP191 Final Nano Capstone · 本机运行的中文 AI 助手**
 
-**本轮实现**：家庭档案 → 保存 → 个性化中文回复 → 明确保存新事实 → 新会话取回并显示来源。三组档案、会话和长期记忆隔离存储。网页不依赖微信登录即可运行。
+家人可以设置称呼、兴趣和回答方式。父母在网页或微信里聊天，需要长期保留一件事时明确说“请记住”。每条记忆都有来源，可以逐条更正或移除。
 
-![ParentClaw 界面](demo_assets/03-cross-session-recall.jpg)
+ParentClaw is a local Chinese-language assistant for parents. The prototype combines configurable profiles, conversation and explicit memory across a web interface and one WeChat account. Tests used fictional profiles. They establish functional behavior, not long-term outcomes for older adults.
 
-## 1. 启动
+[启动](#启动) · [演示流程](#三分钟演示) · [验收结果](#验收结果) · [系统架构](docs/architecture.md) · [开发记录](docs/process.md)
 
-需要 Python 3.11+（本轮使用 Python 3.12.4）。首次克隆仓库时执行下列步骤；已有 `.env` 时保留原配置。
+![真实模型根据已保存的名字和兴趣提出做菜建议，并接着解释第一步](demo_assets/final/conversation.png)
 
-```bash
-git clone https://github.com/Ohmakabaka/parentclaw-capstone.git parentclaw
-cd parentclaw
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-test -f .env || cp .env.example .env
-./scripts/start.sh
-```
+## 启动
 
-浏览器打开 [http://127.0.0.1:8765](http://127.0.0.1:8765)。在本次交付目录中，`.venv` 和本地 `.env` 已准备好，直接运行 `./scripts/start.sh` 即可；如果端口已被本项目占用，直接打开网页。停止服务按 Ctrl+C。
-
-`.env.example` 默认使用 `MODEL_PROVIDER=offline`，无密钥也能演示 UI 与记忆流程；界面会明确显示“离线演示 · 规则回复”。该模式不代表模型能力验证。本轮真实模型验证使用已有的方舟官方 Agent Plan API 与 `doubao-seed-evolving`，结果单独保存在 `tests/evidence/live/`。
-
-## 2. 接入官方模型
-
-在本地 `.env` 设置以下字段，然后重启服务：
-
-```dotenv
-MODEL_PROVIDER=openai
-MODEL_BASE_URL=https://ark.cn-beijing.volces.com/api/plan/v3
-MODEL_NAME=doubao-seed-evolving
-MODEL_API_KEY=填写你自己的有效密钥
-```
-
-接口采用 OpenAI-compatible Chat Completions；可替换为其他已获授权的官方模型服务、URL 和模型 ID。`app/providers.py` 封装调用，API 失败会明确报错，不会偷偷回退成模拟回答。不要把 `.env`、登录状态或真实家庭资料提交到 GitHub。
-
-## 3. 完整演示（约 3–5 分钟）
-
-1. 选择林阿姨，打开“家庭档案”，展示称呼、风格、兴趣和虚构家庭背景，点击“保存家庭档案”。
-2. 回到聊天，发送：`我今天有一小段空闲时间，你有什么建议？`，展示园艺/做饭相关且温和简短的实际回复。
-3. 发送：`请记住：我给新种的盆栽取名叫小绿。`。打开“长期记忆”，展示内容、来源会话、来源消息和更新时间。
-4. 点击“新会话”，再发送：`我给新种的盆栽取了什么名字？`。展开“记忆依据”，展示答案“小绿”和原会话来源。
-5. 在“长期记忆”中点击“修改”，把内容改为：`我给新种的盆栽取名叫青青。`，保存后新开会话再次询问。
-6. 移除这条记忆（点击“移除”再点“确认移除”），新开会话再次询问，展示没有记录时不会猜名字。
-7. 切换周叔叔、陈阿姨，用同一个空闲时间问题展示三条建议和自然追问。可勾选“通用回复对照”再比较。
-
-逐镜头脚本见 [recording_steps.md](demo_assets/recording_steps.md)，证据索引见 [demo_facts.md](demo_assets/demo_facts.md)。
-
-## 4. 技术结构与数据
-
-- **界面**：原生 HTML/CSS/JavaScript，无前端构建步骤、无外部 CDN。
-- **服务**：FastAPI，单个 ParentClaw 编排服务；档案是同一智能体的配置，不是三个独立智能体。
-- **模型**：可替换官方 API、离线规则模式，或 OpenClaw Gateway 的 OpenAI-compatible 接口。
-- **持久化**：SQLite `data/parentclaw.sqlite3`，首次启动从 `data/demo_profiles.json` 导入；后续只读取数据库，不覆盖用户编辑。
-- **长期记忆**：只有 `请记住：…` 明确指令会保存。演示中的盆栽名字采用确定性写入与检索，以便显示可靠来源；普通聊天与个性化对照由实际模型生成。
-- **修改/移除**：立即影响后续取回与模型上下文。旧聊天记录作为历史仍可见，但修改前的对话不会再次送给模型；移除不是“清除所有历史聊天”。
-- **档案隔离**：所有记忆写入和查询按 profile_id 限定，会话必须属于当前档案。
-- **范围**：本地单人演示，无多人登录、云部署、医疗建议功能或未经同意的自动记忆抽取。
-
-架构说明：[docs/architecture.md](docs/architecture.md)。
-
-## 5. OpenClaw 与微信
-
-已在本地隔离安装并核对版本，网关桥接和真实微信登录/收发是两种不同验证。按用户本轮指示，**暂缓手机扫码及真实微信双向收发、重连验收**，这两项不计通过。
-
-链路是：腾讯微信插件 → OpenClaw → 本地 `/v1/chat/completions` → 相同的 ParentClaw 服务/SQLite/模型 API。默认微信只绑定林阿姨这一组虚构档案，不推断真实家庭身份；未来多人接入需增加身份绑定与授权。
-
-详见 [docs/weixin_setup.md](docs/weixin_setup.md)，包含版本、安装、登录、重启及已完成证据。`integrations/openclaw/` 保存可复现脚本与示例配置；`.runtime/` 的安装文件和登录材料不上传。
-
-若 `MODEL_PROVIDER=openclaw`，请使用一个直接连接官方模型的独立网关。不要让同一网关指回本地桥接造成循环；服务会拒绝这种组合。
-
-## 6. 验证
+需要 Python 3.11 或以上版本，实测环境为 macOS 和 Python 3.12。解压后进入包含本文件的目录，在终端执行以下命令。
 
 ```bash
-source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
-python -m pytest -q
-python tests/run_acceptance.py
-# 已配置真实模型后，单独跑真实回复对照：
-python tests/run_acceptance.py --live
+bash scripts/start.sh
 ```
 
-12 项检查分别为：配置保存；林/周/陈三项个性化对照；重启加载；保存事实；新会话取回；更新；移除；隔离；微信双向收发；微信重连。网页 10 项与微信 2 项分别报告，不能把本地桥接通过算作微信通过。
+首次启动会创建虚拟环境并安装依赖，需要联网。浏览器打开 [http://127.0.0.1:8765](http://127.0.0.1:8765)，按 Ctrl+C 停止服务。已有本机配置会继续使用。全新副本默认离线，可体验页面、保存和取回记忆。离线回复由规则生成。
 
-测试定义：[tests/acceptance_cases.json](tests/acceptance_cases.json)。执行结果及实际回复见 [离线验收](tests/evidence/results.md)、[官方模型验收](tests/evidence/live/results.md) 和 [个性化原文审阅](tests/evidence/personalization_review.md)。本轮网页 10 项通过，微信 2 项按用户要求暂缓；另有 13 个自动回归测试通过。模型输出有随机性，兴趣词表只是初筛，代理完成的语义复核及首次误判记录一并保留。
+### 启用真实模型
 
-## 7. 项目与视频素材
+1. 打开「模型设置」，勾选「使用在线 AI」。
+2. 填入支持 OpenAI Chat Completions 的 HTTPS 基础地址、模型 ID 和自己的 API Key。地址末尾无需加 `/chat/completions`。本轮使用方舟 `https://ark.cn-beijing.volces.com/api/plan/v3` 和 `doubao-seed-evolving`。可用模型和配额取决于账号。
+3. 点「验证并保存」。验证请求只包含通用指令和一句测试消息，会使用模型额度。成功后新请求立即使用该模型。失败保留原设置。取消勾选并保存可切回离线。
 
-```text
-app/                  Python 服务、模型接口、SQLite 与网页
-integrations/openclaw/ 腾讯插件及网关隔离运行配置
-data/demo_profiles.json 三组可加载的虚构家庭档案
-docs/                 研究、架构、WBS、过程和课程要求映射
-tests/                回归测试、12 项验收与实际输出
-demo_assets/          界面截图、核心流程视频、架构图、测试结果图和讲解脚本
+服务端把密钥以明文保存在本机 `.env`，保存时设置文件权限为 0600。网页不回显密钥，地址不变可留空沿用，更换地址须重填。切回离线会保留密钥。请勿共享 `.env`、数据库、网关状态或原始日志。环境变量优先于文件，重启后配置不符时先检查终端导出的 `MODEL_*`。也可参考 [.env.example](.env.example) 手动配置。
+
+### 微信单独启动
+
+网页可独立使用。微信需要另装兼容版本的 Node、OpenClaw 和腾讯插件，并由账号本人扫码授权。分发包不包含运行环境和登录材料。安装、首次登录和重连见[微信说明](docs/weixin_setup.md)。
+
+本机已安装且授权有效时，保持网页服务运行，在项目目录另开终端执行以下命令。
+
+```bash
+.venv/bin/python integrations/openclaw/cli.py gateway run
 ```
 
-- [研究比较](docs/research.md)（官方来源、查阅日期、选型理由）
-- [WBS](docs/wbs.md) / [过程记录](docs/process.md)
-- [课程对齐与 AI 协作记录](docs/course_alignment.md)
-- [架构图 SVG](demo_assets/architecture.svg)
-- [核心流程视频](demo_assets/core_flow.mp4)（58.76 秒，无声；实际浏览器操作采样并剪辑，缩短等待间隔，适合配音）
-- [测试结果图 SVG](demo_assets/test_results.svg)
+当前微信只使用 `WEIXIN_PROFILE_ID` 指定的档案，默认林阿姨。切换网页档案不会改变微信绑定。页面展示档案映射，连接状态请用 OpenClaw 查看。结束时先停网关，再停网页服务。
 
-所有家庭资料为虚构。本轮使用 AI 协助开发、资料整理和测试，生成内容及实际运行证据已区分保存。原始课程 PDF 保持在父目录 `sources/` 只读，不随仓库复制。
+## 三分钟演示
+
+使用虚构资料。需要每次从空白记忆开始时，可用 `PARENTCLAW_DB=data/demo-run.sqlite3 bash scripts/start.sh` 启动，下一轮换一个新文件名。日常数据库保留在 `data/parentclaw.sqlite3`。
+
+| 时间 | 操作 | 观察重点 |
+|---|---|---|
+| 0:00–0:30 | 选林阿姨，打开家庭档案，兴趣填“园艺、做饭”，选择“温和简短”，保存并去聊天 | 右侧显示当前偏好 |
+| 0:30–1:00 | 问“我今天有一小段空闲时间，你有什么建议？”再勾选“仅这次用通用回复”问同一句 | 比较兴趣和风格，下一次自动回到个性化 |
+| 1:00–1:30 | 发送“请记住：我给阳台上的迷迭香取名叫云舟。”再保存“每周四下午，我和邻居一起去上陶艺课。” | 两条记录独立保存。第二条也需使用「记一件事」或加“请记住：” |
+| 1:30–2:00 | 点“新会话”，问“我的迷迭香叫什么？能用它做道简单的菜吗？”追问“这道菜第一步要准备什么？” | 名字来自长期记忆，指代来自当前会话。展开来源核对 |
+| 2:00–2:40 | 在长期记忆页把云舟改成春晓，新会话再问。随后移除、确认，另开会话再问 | 新值生效，移除后不再提供该事实，陶艺课保留 |
+| 2:40–3:00 | 切换周叔叔，问同一个空闲时间问题。若已连接微信，可再从微信询问陶艺课时间 | 周叔叔侧重象棋和历史，微信仍对应林阿姨 |
+
+### 最新产品截图
+
+[聊天首页](demo_assets/final/welcome.png) · [多轮对话](demo_assets/final/conversation.png) · [家庭档案](demo_assets/final/profile.png) · [长期记忆](demo_assets/final/memory.png) · [模型设置](demo_assets/final/settings.png) · [手机尺寸](demo_assets/final/mobile.png)
+
+## 验收结果
+
+2026-12-17 分阶段累计 **12/12 项通过**。另有 22 项离线自动回归通过，1 条依赖弃用警告。下表区分真实在线回复、本地操作和手机端确认。
+
+| 范围 | 实际结果 | 记录 |
+|---|---|---|
+| T01–T05 | 保存和重启读取配置。林阿姨收到阳台种植建议，周叔叔收到三条象棋与历史建议，陈阿姨收到书法和散步建议及一个追问 | [Stage 7 原始问答与验收](tests/evidence/stage7_final_2026-12-17.json) |
+| T06–T10 | 保存、跨会话读取、改名、删除和档案隔离均通过。保存回执由本地生成，在线回忆由模型生成 | [记忆专项记录](tests/evidence/stage3_memory_2026-12-16.json) |
+| T11–T12 | 真实微信扫码后双向回复。网关重启免扫码恢复，手机收到保存确认和正确回答，网页也能读到微信保存的事实 | [Stage 5 手机收发证据](tests/evidence/stage5_weixin_2026-12-17.json) |
+| Chrome 实测 | 配置切换、服务重启、自然追问、手机视口下修改和删除。360、390、768、1024、1366 像素宽度无横向溢出，发送按钮首屏可见 | [浏览器记录见 browser 字段](tests/evidence/stage7_final_2026-12-17.json) |
+
+### 复测
+
+```bash
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pytest -q
+.venv/bin/python tests/run_acceptance.py --output-dir .runtime/offline-check
+.venv/bin/python tests/run_acceptance.py --live --output-dir .runtime/live-check
+```
+
+最后一条需启用在线 AI，会使用模型额度。脚本重跑网页十项，微信两项读取已有设备记录。重新验证微信需本人发送测试消息。[测试方法](tests/README.md) · [验收定义](tests/acceptance_cases.json)
+
+## 架构和边界
+
+- 原生 HTML、CSS 和 JavaScript 提供界面。FastAPI 统一处理聊天、配置和微信桥接，SQLite 按档案保存会话和长期记忆。第一次启动加载三个虚构档案。详见[架构与数据流](docs/architecture.md)。
+- 在线个性化请求会把当前档案、有效记忆和近期对话发送给所选模型服务。通用对照不使用这些资料。模型可能出错，来源列表表示提供给模型的资料，无法证明模型使用了每一条。
+- 修改和移除改变后续模型上下文，原聊天和当时的来源快照仍可查看。请只用虚构或已获同意的数据。
+- 本地单用户演示，无登录权限管理。档案隔离用于避免串用数据。请勿向公网开放。微信验证限一个账号、文本私聊和一次网关重启。
+- 小样本功能测试和浏览器模拟视口无法替代父母用户研究、真机网页测试或长期评估。产品不提供医疗诊断。
+
+[项目过程](docs/process.md) · [课程目标](docs/course_alignment.md) · [技术研究](docs/research.md) · [工作分解](docs/wbs.md)
+
+早期录屏和图表反映当时的版本。最终展示请以上述实际截图、步骤和分阶段证据为准。开发、测试和文档整理使用了 Codex 辅助。

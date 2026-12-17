@@ -1,5 +1,7 @@
 # 测试与证据
 
+最终结果见 [Stage 7 网页和浏览器验收](evidence/stage7_final_2026-12-17.json)及 [Stage 5 微信真机记录](evidence/stage5_weixin_2026-12-17.json)。脚本读取已保存的微信结果，不会向微信发消息。旧阶段文件保留各次执行时的状态。
+
 在仓库根目录、已安装依赖的 Python 环境中执行：
 
 ```bash

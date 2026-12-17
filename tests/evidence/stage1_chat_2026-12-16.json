@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-16",
+  "model": "doubao-seed-evolving",
+  "method": "浏览器 → 本地 Uvicorn → 方舟 Chat Completions。使用临时 SQLite 和虚构档案，未保存长期记忆。时间戳为 UTC。",
+  "sessions": [
+    {
+      "case": "初测，第三轮后刷新",
+      "profile_id": "lin",
+      "session_prefix": "a48b24cd",
+      "messages": [
+        {
+          "role": "user",
+          "content": "我和老何约好周六下午三点在白鹭桥碰面，想一起去拍照。帮我想两个拍照的点子吧。",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:47:36.768554+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "我是AI陪爸妈，不清楚白鹭桥的具体景致，给您两个简单的拍照小点子。\n您可以拍桥边的花草小景，再以桥为背景和老何合张影，自然又有纪念意义。",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:47:36.770381+00:00"
+        },
+        {
+          "role": "user",
+          "content": "就选第二个。只有我俩，没人帮忙，怎么拍？",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:47:47.541430+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "把手机设成10秒延时拍摄，放在稳固的台阶、石栏上或小三脚架上，把白鹭桥和两人都框进画面，您和老何自然站好就行。要是担心手机摆不稳，也可以请旁边的游客帮忙拍一张。",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:47:47.542912+00:00"
+        },
+        {
+          "role": "user",
+          "content": "他刚才说改到四点半，别的都不变。帮我写一句话跟他确认一下时间、地点和要做的事。",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:47:59.225488+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "您可以这样回他：“老何，那就周六下午四点半在白鹭桥碰面，咱们一起拍照，其他安排不变，到时见！”",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:47:59.227164+00:00"
+        },
+        {
+          "role": "user",
+          "content": "刚才我们原定几点，后来改成几点了？",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:48:07.724313+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "我是AI陪爸妈，记得你们原定周六下午三点，后来改成四点半；地点还是白鹭桥，一起拍照的安排不变。",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:48:07.725795+00:00"
+        }
+      ]
+    },
+    {
+      "case": "初测，新会话",
+      "profile_id": "lin",
+      "session_prefix": "ce8bef3b",
+      "messages": [
+        {
+          "role": "user",
+          "content": "刚才我们原定几点，后来改成几点了？",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:48:19.236803+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "林阿姨，我是AI，这边没有记下原定时间和改后的时间，不敢瞎说。您说的是哪件事？可以再告诉我一遍，我陪您一起理一理。",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:48:19.238369+00:00"
+        }
+      ]
+    },
+    {
+      "case": "调整提示后，首轮为故障恢复后重试，第三轮后刷新",
+      "profile_id": "lin",
+      "session_prefix": "e0199d2b",
+      "messages": [
+        {
+          "role": "user",
+          "content": "我和老何约好周六下午三点在白鹭桥碰面，想一起去拍照。帮我想两个拍照的点子吧。",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:50:27.472496+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "林阿姨好，我是陪爸妈的AI助手。第一个点子是拍“桥上相遇”：你和老何从桥头自然走来，边聊边抓拍，让桥身线条做背景。第二个点子是拍“框中景”：借桥栏、树枝或身边花草当前景，拍两人并肩看风景的侧影，再补一张桥身细节或花草特写。",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:50:27.474609+00:00"
+        },
+        {
+          "role": "user",
+          "content": "就选第二个。只有我俩，没人帮忙，怎么拍？",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:50:47.480966+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "把手机固定在便携三脚架上，或放在稳固的石台、台阶上，打开3—10秒定时，先试拍确认站位。用树枝、花叶或桥栏当前景，你和老何并肩看风景，自然抓拍；手机别放在容易滑落或妨碍通行的地方。",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:50:47.483703+00:00"
+        },
+        {
+          "role": "user",
+          "content": "他刚才说改到四点半，别的都不变。帮我写一句话跟他确认一下时间、地点和要做的事。",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:50:56.849798+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "老何，跟你确认一下：咱们周六下午四点半在白鹭桥碰面，一起拍“框中景”照片，其他安排不变，好吗？",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:50:56.851840+00:00"
+        },
+        {
+          "role": "user",
+          "content": "刚才我们原定几点，后来改成几点了？",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:51:03.000992+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "原定周六下午三点，后来改成下午四点半；白鹭桥碰面、一起拍照的安排不变。",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:51:03.002885+00:00"
+        }
+      ]
+    },
+    {
+      "case": "复测，新会话",
+      "profile_id": "lin",
+      "session_prefix": "7522da74",
+      "messages": [
+        {
+          "role": "user",
+          "content": "刚才我们原定几点，后来改成几点了？",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:51:13.265942+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "林阿姨，我是AI陪聊 ParentClaw。这边没看到您刚才说的具体时间，所以不知道原定几点、后来改成几点。您再告诉我一遍，我帮您核对。",
+          "provider": "openai",
+          "created_at": "2026-12-16T14:51:13.268085+00:00"
+        }
+      ]
+    }
+  ]
+}

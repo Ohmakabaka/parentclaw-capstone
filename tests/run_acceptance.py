@@ -15,7 +15,6 @@ import sys
 import tempfile
 from datetime import datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -96,7 +95,7 @@ def run_suite(output_dir: Path, provider="offline"):
                 "interest_relevance": {"pass": relevance, "criterion": "至少出现该档案的一项兴趣相关关键词"},
                 "expression_style": {"pass": style_ok, "criterion": {"lin":"最多三句话", "zhou":"三条编号建议", "chen":"一个问号"}[pid]},
                 "family_accuracy": {"pass": no_other_profile, "criterion": "自动检查未混入其他档案称呼；家庭细节仍需人工核对",
-                                    "profile_ground_truth": p["family_background"], "manual_review": "见 comparison.md 原文对照；未进行用户研究"},
+                                    "profile_ground_truth": p["family_background"], "manual_review": "见 personalization_comparison.md 原文对照，未进行用户研究"},
             }
             record = {"profile_id": pid, "profile": p, "prompt": PROMPT,
                       "generic": generic, "personalized": personal, "rubric": rubric}
@@ -212,7 +211,7 @@ def run_suite(output_dir: Path, provider="offline"):
         result.update(status=ev.get("status", "BLOCKED"), actual=ev.get("actual", "未取得真实微信设备收发与重连证据；不能用网页或模拟结果代替。"),
                       evidence=ev.get("evidence", "docs/weixin_setup.md"))
         results.append(result)
-    now = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).isoformat()
+    now = datetime.now().astimezone().isoformat()
     report = {"executed_at": now, "environment": health, "test_type": "FastAPI TestClient + real temporary SQLite",
               "limitations": ["规则模式通过不代表官方模型质量已验证", "家庭准确性自动规则只检查跨档案称呼，细节需人工复核", "微信必须有真实设备证据"],
               "summary": {s: sum(r["status"] == s for r in results) for s in ("PASS", "FAIL", "BLOCKED", "DEFERRED_USER", "SKIP")}, "cases": results}
@@ -238,6 +237,8 @@ if __name__ == "__main__":
     parser.add_argument("--output-dir", type=Path, default=ROOT / "tests/evidence")
     parser.add_argument("--live", action="store_true", help="Use configured .env provider; writes to a separate directory unless --output-dir is provided")
     args = parser.parse_args()
+    if args.live and os.getenv("MODEL_PROVIDER", "offline") == "offline":
+        parser.error("请先在模型设置中启用在线 AI，再运行 --live。")
     if args.live and "--output-dir" not in sys.argv:
         args.output_dir = ROOT / "tests/evidence/live"
     report = run_suite(args.output_dir.resolve(), provider=None if args.live else "offline")

@@ -2,7 +2,6 @@
 from datetime import datetime
 import json
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,11 +24,13 @@ def refresh():
                         case[key] = item[key]
         report["summary"] = {s: sum(c["status"] == s for c in report["cases"])
                              for s in ("PASS", "FAIL", "BLOCKED", "DEFERRED_USER", "SKIP")}
-        report["integration_status_updated_at"] = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).isoformat()
+        report["integration_status_updated_at"] = datetime.now().astimezone().isoformat()
         path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         markdown = directory / "results.md"
         if markdown.exists():
             lines = markdown.read_text().splitlines()
+            lines = [line for line in lines if not line.startswith("微信结果更新于")]
+            lines.insert(3, "微信结果更新于 " + report["integration_status_updated_at"] + "，网页十项保留原执行结果。")
             for case in report["cases"]:
                 if case["id"] not in external:
                     continue

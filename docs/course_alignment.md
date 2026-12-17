@@ -1,5 +1,7 @@
 # CP191 nano capstone：材料核对与学习目标
 
+2026-12-17 补充。实际验收和学习目标对应的最新材料见 [README](../README.md) 和[开发记录](process.md)。以下为早期课程材料核对。
+
 查阅日期：2026-11-14。参考材料为项目 `sources/` 内两份只读 PDF；未修改、移动或复制进发布仓库。
 
 实际发现：目录提供了《Capstone Learning Outcomes》和《Capstone Handbook 2026-2027》，没有单独的 ParentClaw 提案或旧调研稿。本轮产品目标与三组人物设定来自用户本次任务说明，不能声称已有访谈或用户验证。
